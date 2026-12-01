@@ -56,7 +56,7 @@ module Appwrite
                 audio_sample_rate:,
                 timeline_status:,
                 timeline_error:,
-                renditions:
+renditions: []
             )
                 @id = id
                 @created_at = created_at

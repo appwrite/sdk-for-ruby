@@ -28,6 +28,7 @@ module Appwrite
             attr_reader :audio_sample_rate
             attr_reader :timeline_status
             attr_reader :timeline_error
+            attr_reader :renditions
 
             def initialize(
                 id:,
@@ -54,7 +55,8 @@ module Appwrite
                 audio_bit_rate:,
                 audio_sample_rate:,
                 timeline_status:,
-                timeline_error:
+                timeline_error:,
+renditions: []
             )
                 @id = id
                 @created_at = created_at
@@ -81,10 +83,11 @@ module Appwrite
                 @audio_sample_rate = audio_sample_rate
                 @timeline_status = validate_timeline_status(timeline_status)
                 @timeline_error = timeline_error
+                @renditions = renditions
             end
 
             def self.from(map:)
-                map = { "$id" => "", "$createdAt" => "", "$updatedAt" => "", "$permissions" => [], "bucketId" => "", "fileId" => "", "name" => "", "size" => 0, "format" => "", "duration" => 0, "width" => 0, "height" => 0, "aspectRatio" => "", "videoCodec" => "", "videoFormat" => "", "videoFormatProfile" => "", "videoBitRate" => 0, "videoFrameRate" => 0, "videoFrameRateMode" => "", "audioCodec" => "", "audioFormat" => "", "audioBitRate" => 0, "audioSampleRate" => 0, "timelineStatus" => "pending", "timelineError" => "" }.merge(map)
+                map = { "$id" => "", "$createdAt" => "", "$updatedAt" => "", "$permissions" => [], "bucketId" => "", "fileId" => "", "name" => "", "size" => 0, "format" => "", "duration" => 0, "width" => 0, "height" => 0, "aspectRatio" => "", "videoCodec" => "", "videoFormat" => "", "videoFormatProfile" => "", "videoBitRate" => 0, "videoFrameRate" => 0, "videoFrameRateMode" => "", "audioCodec" => "", "audioFormat" => "", "audioBitRate" => 0, "audioSampleRate" => 0, "timelineStatus" => "pending", "timelineError" => "", "renditions" => [] }.merge(map)
                 Video.new(
                     id: map["$id"],
                     created_at: map["$createdAt"],
@@ -110,7 +113,8 @@ module Appwrite
                     audio_bit_rate: map["audioBitRate"],
                     audio_sample_rate: map["audioSampleRate"],
                     timeline_status: map["timelineStatus"],
-                    timeline_error: map["timelineError"]
+                    timeline_error: map["timelineError"],
+                    renditions: map["renditions"].map { |it| VideoRendition.from(map: it) }
                 )
             end
 
@@ -140,7 +144,8 @@ module Appwrite
                     "audioBitRate": @audio_bit_rate,
                     "audioSampleRate": @audio_sample_rate,
                     "timelineStatus": @timeline_status,
-                    "timelineError": @timeline_error
+                    "timelineError": @timeline_error,
+                    "renditions": @renditions.map { |it| it.to_map }
                 }
             end
 

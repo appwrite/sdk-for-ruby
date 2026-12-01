@@ -6,12 +6,11 @@ module Appwrite
             @client = client
         end
 
-        # Get a list of videos in the current project. Sessions receive only videos
-        # they can read according to each video&#039;s `$permissions`. API keys and admins
-        # receive the full project catalog. Playback uses the same document read ACL
-        # plus the `videos.play` (or `videos.read`) scope: a guest can stream a video
-        # that grants `read(&quot;any&quot;)` or `read(&quot;guests&quot;)` even though guests lack
-        # `videos.read` and will not see it in this list.
+        # Get a list of videos in the current project. Sessions and guests receive
+        # only videos they can read according to each video&#039;s `$permissions`. API
+        # keys and admins receive the full project catalog. Each video includes its
+        # ready renditions. Guests hold `videos.read`, so a video that grants
+        # `read(&quot;any&quot;)` or `read(&quot;guests&quot;)` appears in this list and can be streamed.
         #
         #
         # @param [Array] queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: bucketId, fileId, name, size, format, duration, width, height, videoCodec, videoBitRate, audioCodec, audioBitRate, search
@@ -55,8 +54,8 @@ module Appwrite
         # `permissions` array sets the video document ACL (list, get, update, delete,
         # manage child resources, and playback). By default, only the current user is
         # granted all permissions; API keys and admins create with empty permissions
-        # when omitted. Guests with `videos.play` can stream when the video grants
-        # them read (`read(&quot;any&quot;)` or `read(&quot;guests&quot;)`).
+        # when omitted. Guests can stream when the video grants them read
+        # (`read(&quot;any&quot;)` or `read(&quot;guests&quot;)`).
         #
         # Uploaded caption files stay listed alongside auto-extracted tracks for the
         # same language; when the current default is an auto-extracted track with
@@ -140,7 +139,7 @@ module Appwrite
         end
 
         # Get a video by its unique ID. This endpoint response returns a JSON object
-        # with the video metadata.
+        # with the video metadata, including ready renditions.
         #
         #
         # @param [String] video_id Video unique ID.
@@ -471,9 +470,9 @@ module Appwrite
         # playlist (`master.m3u8`) or a DASH MPD (`master.mpd`). Hand this URL to a
         # player to begin adaptive playback.
         #
-        # Guests can request this URL when they hold `videos.play` (or `videos.read`)
-        # **and** the video document grants them read. A video with `read(&quot;any&quot;)` or
-        # `read(&quot;guests&quot;)` is playable without a session.
+        # Guests can request this URL when they hold `videos.read` **and** the video
+        # document grants them read. A video with `read(&quot;any&quot;)` or `read(&quot;guests&quot;)`
+        # is playable without a session.
         #
         # For CMAF renditions, use `getCmafHlsManifest` or `getCmafDashManifest`.
         # Both masters point at the same fMP4 segment set.
@@ -511,9 +510,9 @@ module Appwrite
         # playlist (`master.m3u8`) or a DASH MPD (`master.mpd`). Hand this URL to a
         # player to begin adaptive playback.
         #
-        # Guests can request this URL when they hold `videos.play` (or `videos.read`)
-        # **and** the video document grants them read. A video with `read(&quot;any&quot;)` or
-        # `read(&quot;guests&quot;)` is playable without a session.
+        # Guests can request this URL when they hold `videos.read` **and** the video
+        # document grants them read. A video with `read(&quot;any&quot;)` or `read(&quot;guests&quot;)`
+        # is playable without a session.
         #
         # For CMAF renditions, use `getCmafHlsManifest` or `getCmafDashManifest`.
         # Both masters point at the same fMP4 segment set.
@@ -551,9 +550,9 @@ module Appwrite
         # playlist (`master.m3u8`) or a DASH MPD (`master.mpd`). Hand this URL to a
         # player to begin adaptive playback.
         #
-        # Guests can request this URL when they hold `videos.play` (or `videos.read`)
-        # **and** the video document grants them read. A video with `read(&quot;any&quot;)` or
-        # `read(&quot;guests&quot;)` is playable without a session.
+        # Guests can request this URL when they hold `videos.read` **and** the video
+        # document grants them read. A video with `read(&quot;any&quot;)` or `read(&quot;guests&quot;)`
+        # is playable without a session.
         #
         # For CMAF renditions, use `getCmafHlsManifest` or `getCmafDashManifest`.
         # Both masters point at the same fMP4 segment set.
@@ -591,9 +590,9 @@ module Appwrite
         # playlist (`master.m3u8`) or a DASH MPD (`master.mpd`). Hand this URL to a
         # player to begin adaptive playback.
         #
-        # Guests can request this URL when they hold `videos.play` (or `videos.read`)
-        # **and** the video document grants them read. A video with `read(&quot;any&quot;)` or
-        # `read(&quot;guests&quot;)` is playable without a session.
+        # Guests can request this URL when they hold `videos.read` **and** the video
+        # document grants them read. A video with `read(&quot;any&quot;)` or `read(&quot;guests&quot;)`
+        # is playable without a session.
         #
         # For CMAF renditions, use `getCmafHlsManifest` or `getCmafDashManifest`.
         # Both masters point at the same fMP4 segment set.
@@ -630,8 +629,8 @@ module Appwrite
         # Get the playable caption resource for a video output: an HLS captions
         # playlist, or the WebVTT file itself for DASH.
         #
-        # Guests can request this URL when they hold `videos.play` (or `videos.read`)
-        # **and** the video document grants them read.
+        # Guests can request this URL when they hold `videos.read` **and** the video
+        # document grants them read.
         #
         #
         # @param [String] video_id Video unique ID.
@@ -874,8 +873,8 @@ module Appwrite
         # Get a single thumbnail sheet from a video&#039;s timeline as an image. You can
         # resize the returned image and choose its output format.
         #
-        # Guests can request this URL when they hold `videos.play` (or `videos.read`)
-        # **and** the video document grants them read.
+        # Guests can request this URL when they hold `videos.read` **and** the video
+        # document grants them read.
         #
         #
         # @param [String] video_id Video unique ID.
@@ -930,9 +929,9 @@ module Appwrite
         # Audio-only sources produce no timeline and this endpoint returns
         # `video_timelines_not_found`.
         #
-        # Guests can request this URL when they hold `videos.play` (or `videos.read`)
-        # **and** the video document grants them read. A video with `read(&quot;any&quot;)` or
-        # `read(&quot;guests&quot;)` is playable without a session.
+        # Guests can request this URL when they hold `videos.read` **and** the video
+        # document grants them read. A video with `read(&quot;any&quot;)` or `read(&quot;guests&quot;)`
+        # is playable without a session.
         #
         #
         # @param [String] video_id Video unique ID.

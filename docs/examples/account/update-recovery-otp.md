@@ -11,7 +11,7 @@ client = Client.new
 account = Account.new(client)
 
 result = account.update_recovery_otp(
-    user_id: '<USER_ID>',
+    token_id: '<TOKEN_ID>',
     secret: '<SECRET>',
     password: 'password'
 )

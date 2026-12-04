@@ -11,7 +11,7 @@ client = Client.new
 account = Account.new(client)
 
 result = account.create_session(
-    user_id: '<USER_ID>',
+    token_id: '<TOKEN_ID>',
     secret: '<SECRET>'
 )
 ```

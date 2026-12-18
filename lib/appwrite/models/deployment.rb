@@ -20,6 +20,7 @@ module Appwrite
             attr_reader :status
             attr_reader :build_logs
             attr_reader :build_duration
+            attr_reader :build_started_at
             attr_reader :provider_repository_name
             attr_reader :provider_repository_owner
             attr_reader :provider_repository_url
@@ -49,6 +50,7 @@ module Appwrite
                 status:,
                 build_logs:,
                 build_duration:,
+                build_started_at: nil,
                 provider_repository_name:,
                 provider_repository_owner:,
                 provider_repository_url:,
@@ -77,6 +79,7 @@ module Appwrite
                 @status = validate_status(status)
                 @build_logs = build_logs
                 @build_duration = build_duration
+                @build_started_at = build_started_at
                 @provider_repository_name = provider_repository_name
                 @provider_repository_owner = provider_repository_owner
                 @provider_repository_url = provider_repository_url
@@ -109,6 +112,7 @@ module Appwrite
                     status: map["status"],
                     build_logs: map["buildLogs"],
                     build_duration: map["buildDuration"],
+                    build_started_at: map["buildStartedAt"],
                     provider_repository_name: map["providerRepositoryName"],
                     provider_repository_owner: map["providerRepositoryOwner"],
                     provider_repository_url: map["providerRepositoryUrl"],
@@ -141,6 +145,7 @@ module Appwrite
                     "status": @status,
                     "buildLogs": @build_logs,
                     "buildDuration": @build_duration,
+                    "buildStartedAt": @build_started_at,
                     "providerRepositoryName": @provider_repository_name,
                     "providerRepositoryOwner": @provider_repository_owner,
                     "providerRepositoryUrl": @provider_repository_url,

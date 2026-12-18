@@ -55,7 +55,7 @@ module Appwrite
         # Update properties of a specific auth method. Use this endpoint to enable or
         # disable a method in your project.
         #
-        # @param [ProjectAuthMethodId] method_id Auth Method ID. Possible values: email-password,magic-url,email-otp,anonymous,invites,jwt,phone,passkey,ldap
+        # @param [ProjectAuthMethodId] method_id Auth Method ID. Possible values: email-password,magic-url,email-otp,anonymous,invites,jwt,phone,passkey,qr,ldap
         # @param [] enabled Auth method status.
         #
         # @return [Project]
@@ -809,7 +809,7 @@ module Appwrite
         # project&#039;s configuration for each. Credential fields are write-only and
         # always returned empty.
         #
-        # @param [Array] queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Only supported methods are limit and offset
+        # @param [Array] queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: $id, enabled
         # @param [] total When set to false, the total count returned will be 0 and will not be calculated.
         #
         # @return [OAuth2ProviderList]
@@ -1186,6 +1186,41 @@ module Appwrite
             )
         end
 
+        # Update the project OAuth2 Bird configuration.
+        #
+        # @param [String] client_id &#039;Client ID&#039; of Bird OAuth2 app. For example: oac_01m7sv000000000000008r9qt6
+        # @param [String] client_secret &#039;Client Secret&#039; of Bird OAuth2 app. For example: D6XGgt0000000000000000000000000000000l7JvQ8
+        # @param [] enabled OAuth2 sign-in method status. Set to true to enable new session creation. Setting to true will trigger end-to-end credentials validation, and will throw if the credentials are invalid.
+        #
+        # @return [OAuth2Bird]
+        def update_o_auth2_bird(
+            client_id: nil,
+            client_secret: nil,
+            enabled: nil
+        )
+            api_path = '/project/oauth2/bird'
+
+            api_params = {
+                clientId: client_id,
+                clientSecret: client_secret,
+                enabled: enabled,
+            }
+
+            api_headers = {
+                "X-Appwrite-Project": @client.get_config('project'),
+                "content-type": 'application/json',
+                "accept": 'application/json',
+            }
+
+            @client.call(
+                method: 'PATCH',
+                path: api_path,
+                headers: api_headers,
+                params: api_params,
+                response_type: Models::OAuth2Bird
+            )
+        end
+
         # Update the project OAuth2 Bitbucket configuration.
         #
         # @param [String] key &#039;Key&#039; of Bitbucket OAuth2 app. For example: Knt70000000000ByRc
@@ -1288,6 +1323,44 @@ module Appwrite
                 headers: api_headers,
                 params: api_params,
                 response_type: Models::OAuth2Box
+            )
+        end
+
+        # Update the project OAuth2 Clerk configuration.
+        #
+        # @param [String] client_id &#039;Client ID&#039; of Clerk OAuth2 app. For example: 0000000000000000
+        # @param [String] client_secret &#039;Client Secret&#039; of Clerk OAuth2 app. For example: 00000000000000000000000000000000
+        # @param [String] endpoint Frontend API domain of the Clerk instance. For example: clerk.example.com
+        # @param [] enabled OAuth2 sign-in method status. Set to true to enable new session creation. Setting to true will trigger end-to-end credentials validation, and will throw if the credentials are invalid.
+        #
+        # @return [OAuth2Clerk]
+        def update_o_auth2_clerk(
+            client_id: nil,
+            client_secret: nil,
+            endpoint: nil,
+            enabled: nil
+        )
+            api_path = '/project/oauth2/clerk'
+
+            api_params = {
+                clientId: client_id,
+                clientSecret: client_secret,
+                endpoint: endpoint,
+                enabled: enabled,
+            }
+
+            api_headers = {
+                "X-Appwrite-Project": @client.get_config('project'),
+                "content-type": 'application/json',
+                "accept": 'application/json',
+            }
+
+            @client.call(
+                method: 'PATCH',
+                path: api_path,
+                headers: api_headers,
+                params: api_params,
+                response_type: Models::OAuth2Clerk
             )
         end
 
@@ -2722,6 +2795,41 @@ module Appwrite
             )
         end
 
+        # Update the project OAuth2 Supabase configuration.
+        #
+        # @param [String] client_id &#039;Client ID&#039; of Supabase OAuth2 app. For example: 00000000-0000-0000-0000-000000000000
+        # @param [String] client_secret &#039;Client Secret&#039; of Supabase OAuth2 app. For example: 00000000000000000000000000000000
+        # @param [] enabled OAuth2 sign-in method status. Set to true to enable new session creation. Setting to true will trigger end-to-end credentials validation, and will throw if the credentials are invalid.
+        #
+        # @return [OAuth2Supabase]
+        def update_o_auth2_supabase(
+            client_id: nil,
+            client_secret: nil,
+            enabled: nil
+        )
+            api_path = '/project/oauth2/supabase'
+
+            api_params = {
+                clientId: client_id,
+                clientSecret: client_secret,
+                enabled: enabled,
+            }
+
+            api_headers = {
+                "X-Appwrite-Project": @client.get_config('project'),
+                "content-type": 'application/json',
+                "accept": 'application/json',
+            }
+
+            @client.call(
+                method: 'PATCH',
+                path: api_path,
+                headers: api_headers,
+                params: api_params,
+                response_type: Models::OAuth2Supabase
+            )
+        end
+
         # Update the project OAuth2 TikTok configuration.
         #
         # @param [String] client_id &#039;Client key&#039; of TikTok OAuth2 app. For example: awz000000000tyw0
@@ -3290,7 +3398,7 @@ module Appwrite
         #
         # @param [ProjectOAuthProviderId] provider_id OAuth2 provider key. For example: github, google, apple.
         #
-        # @return [OAuth2Github, OAuth2Discord, OAuth2Figma, OAuth2Dropbox, OAuth2Dailymotion, OAuth2Bitbucket, OAuth2Bitly, OAuth2Box, OAuth2Autodesk, OAuth2Google, OAuth2Zoom, OAuth2Zoho, OAuth2Yandex, OAuth2X, OAuth2WordPress, OAuth2Webflow, OAuth2Twitch, OAuth2Stripe, OAuth2Spotify, OAuth2Slack, OAuth2Podio, OAuth2Notion, OAuth2Salesforce, OAuth2Yahoo, OAuth2HuggingFace, OAuth2Instagram, OAuth2Patreon, OAuth2Strava, OAuth2VK, OAuth2Netlify, OAuth2Railway, OAuth2Reddit, OAuth2Vercel, OAuth2Atlassian, OAuth2Line, OAuth2Linear, OAuth2Roblox, OAuth2WorkOS, OAuth2Resend, OAuth2Cloudflare, OAuth2Linkedin, OAuth2Disqus, OAuth2Amazon, OAuth2Etsy, OAuth2Facebook, OAuth2Tradeshift, OAuth2Paypal, OAuth2Gitlab, OAuth2Authentik, OAuth2Auth0, OAuth2FusionAuth, OAuth2Keycloak, OAuth2Oidc, OAuth2Apple, OAuth2Okta, OAuth2Kick, OAuth2Microsoft, OAuth2TikTok, OAuth2Kakao, OAuth2Naver, OAuth2Vipps]
+        # @return [OAuth2Github, OAuth2Discord, OAuth2Figma, OAuth2Dropbox, OAuth2Dailymotion, OAuth2Bitbucket, OAuth2Bitly, OAuth2Box, OAuth2Autodesk, OAuth2Google, OAuth2Zoom, OAuth2Zoho, OAuth2Yandex, OAuth2X, OAuth2WordPress, OAuth2Webflow, OAuth2Twitch, OAuth2Stripe, OAuth2Spotify, OAuth2Slack, OAuth2Podio, OAuth2Notion, OAuth2Salesforce, OAuth2Yahoo, OAuth2HuggingFace, OAuth2Instagram, OAuth2Patreon, OAuth2Strava, OAuth2VK, OAuth2Netlify, OAuth2Clerk, OAuth2Supabase, OAuth2Railway, OAuth2Reddit, OAuth2Vercel, OAuth2Atlassian, OAuth2Line, OAuth2Linear, OAuth2Roblox, OAuth2WorkOS, OAuth2Resend, OAuth2Bird, OAuth2Cloudflare, OAuth2Linkedin, OAuth2Disqus, OAuth2Amazon, OAuth2Etsy, OAuth2Facebook, OAuth2Tradeshift, OAuth2Paypal, OAuth2Gitlab, OAuth2Authentik, OAuth2Auth0, OAuth2FusionAuth, OAuth2Keycloak, OAuth2Oidc, OAuth2Apple, OAuth2Okta, OAuth2Kick, OAuth2Microsoft, OAuth2TikTok, OAuth2Kakao, OAuth2Naver, OAuth2Vipps]
         def get_o_auth2_provider(
             provider_id:
         )
@@ -3469,6 +3577,16 @@ module Appwrite
                 return Models::OAuth2Netlify.from(map: response)
             end
 
+            if response['$id'] == 'clerk'
+
+                return Models::OAuth2Clerk.from(map: response)
+            end
+
+            if response['$id'] == 'supabase'
+
+                return Models::OAuth2Supabase.from(map: response)
+            end
+
             if response['$id'] == 'railway'
 
                 return Models::OAuth2Railway.from(map: response)
@@ -3512,6 +3630,11 @@ module Appwrite
             if response['$id'] == 'resend'
 
                 return Models::OAuth2Resend.from(map: response)
+            end
+
+            if response['$id'] == 'bird'
+
+                return Models::OAuth2Bird.from(map: response)
             end
 
             if response['$id'] == 'cloudflare'
@@ -3672,8 +3795,8 @@ module Appwrite
             )
         end
 
-        # Get a list of all platforms in the project. This endpoint returns an array
-        # of all platforms and their configurations.
+        # List the platforms and their configurations for the current project. A
+        # platform ID missing from this list may still be in use by another project.
         #
         # @param [Array] queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: type, name, hostname, bundleIdentifier, applicationId, packageIdentifierName, packageName
         # @param [] total When set to false, the total count returned will be 0 and will not be calculated.
@@ -3708,7 +3831,7 @@ module Appwrite
         # register a new Android platform where your users will run your application
         # which will interact with the Appwrite API.
         #
-        # @param [String] platform_id Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can&#039;t start with a special char. Max length is 36 chars.
+        # @param [String] platform_id Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can&#039;t start with a special char. Max length is 36 chars.
         # @param [String] name Platform name. Max length: 128 chars.
         # @param [String] application_id Android application ID. Max length: 256 chars.
         # @param [Array] fingerprints SHA-256 fingerprints of the certificates your app is signed with, such as &quot;14:6D:E9:...:2B:6A&quot;. Passkeys created in the app are accepted when its signature matches one. Find them under App signing in Play Console, or with `./gradlew signingReport`.
@@ -3811,7 +3934,7 @@ module Appwrite
         # a new Apple platform where your users will run your application which will
         # interact with the Appwrite API.
         #
-        # @param [String] platform_id Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can&#039;t start with a special char. Max length is 36 chars.
+        # @param [String] platform_id Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can&#039;t start with a special char. Max length is 36 chars.
         # @param [String] name Platform name. Max length: 128 chars.
         # @param [String] bundle_identifier Apple bundle identifier. Max length: 256 chars.
         #
@@ -3908,7 +4031,7 @@ module Appwrite
         # a new Linux platform where your users will run your application which will
         # interact with the Appwrite API.
         #
-        # @param [String] platform_id Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can&#039;t start with a special char. Max length is 36 chars.
+        # @param [String] platform_id Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can&#039;t start with a special char. Max length is 36 chars.
         # @param [String] name Platform name. Max length: 128 chars.
         # @param [String] package_name Linux package name. Max length: 256 chars.
         #
@@ -4005,7 +4128,7 @@ module Appwrite
         # new platform where your users will run your application which will interact
         # with the Appwrite API.
         #
-        # @param [String] platform_id Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can&#039;t start with a special char. Max length is 36 chars.
+        # @param [String] platform_id Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can&#039;t start with a special char. Max length is 36 chars.
         # @param [String] name Platform name. Max length: 128 chars.
         # @param [String] hostname Platform web hostname. Max length: 256 chars.
         #
@@ -4102,7 +4225,7 @@ module Appwrite
         # register a new Windows platform where your users will run your application
         # which will interact with the Appwrite API.
         #
-        # @param [String] platform_id Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can&#039;t start with a special char. Max length is 36 chars.
+        # @param [String] platform_id Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can&#039;t start with a special char. Max length is 36 chars.
         # @param [String] name Platform name. Max length: 128 chars.
         # @param [String] package_identifier_name Windows package identifier name. Max length: 256 chars.
         #
@@ -4291,7 +4414,7 @@ module Appwrite
 
         # Get a list of all project policies and their current configuration.
         #
-        # @param [Array] queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Only supported methods are limit and offset
+        # @param [Array] queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: $id
         # @param [] total When set to false, the total count returned will be 0 and will not be calculated.
         #
         # @return [PolicyList]
@@ -5084,9 +5207,9 @@ module Appwrite
         # Get a policy by its unique ID. This endpoint returns the current
         # configuration for the requested project policy.
         #
-        # @param [ProjectPolicyId] policy_id Policy ID. Can be one of: password-dictionary, password-history, password-strength, password-personal-data, password-pwned, password-rotation, session-alert, session-duration, session-invalidation, session-limit, user-limit, membership-privacy, mfa-factors, deny-aliased-email, deny-disposable-email, deny-free-email, deny-corporate-email, deny-realtime-guests, passkey, account-devices.
+        # @param [ProjectPolicyId] policy_id Policy ID. Can be one of: password-dictionary, password-history, password-strength, password-personal-data, password-pwned, password-rotation, session-alert, session-duration, session-invalidation, session-limit, user-limit, membership-privacy, mfa-factors, deny-aliased-email, deny-disposable-email, deny-free-email, deny-corporate-email, deny-realtime-guests, passkey, account-devices, ai-data.
         #
-        # @return [PolicyPasswordDictionary, PolicyPasswordHistory, PolicyPasswordStrength, PolicyPasswordPersonalData, PolicyPasswordPwned, PolicyPasswordRotation, PolicySessionAlert, PolicySessionDuration, PolicySessionInvalidation, PolicySessionLimit, PolicyUserLimit, PolicyMembershipPrivacy, PolicyMfaFactors, PolicyDenyAliasedEmail, PolicyDenyDisposableEmail, PolicyDenyFreeEmail, PolicyDenyCorporateEmail, PolicyDenyRealtimeGuests, PolicyPasskey, PolicyAccountDevices]
+        # @return [PolicyPasswordDictionary, PolicyPasswordHistory, PolicyPasswordStrength, PolicyPasswordPersonalData, PolicyPasswordPwned, PolicyPasswordRotation, PolicySessionAlert, PolicySessionDuration, PolicySessionInvalidation, PolicySessionLimit, PolicyUserLimit, PolicyMembershipPrivacy, PolicyMfaFactors, PolicyDenyAliasedEmail, PolicyDenyDisposableEmail, PolicyDenyFreeEmail, PolicyDenyCorporateEmail, PolicyDenyRealtimeGuests, PolicyPasskey, PolicyAccountDevices, PolicyAiData]
         def get_policy(
             policy_id:
         )
@@ -5213,6 +5336,11 @@ module Appwrite
             if response['$id'] == 'account-devices'
 
                 return Models::PolicyAccountDevices.from(map: response)
+            end
+
+            if response['$id'] == 'ai-data'
+
+                return Models::PolicyAiData.from(map: response)
             end
 
             raise Exception, "Unable to match response to any expected response model"

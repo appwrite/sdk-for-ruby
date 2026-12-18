@@ -13,7 +13,9 @@ tables_db = TablesDB.new(client)
 result = tables_db.delete_rows(
     database_id: '<DATABASE_ID>',
     table_id: '<TABLE_ID>',
-    queries: ["{\"method\":\"equal\", \"attribute\":\"$id\", \"values\":[\"<ROW_ID>\"]}"], # optional
+    queries: [
+        Query.equal('$id', '<ROW_ID>')
+    ], # optional
     transaction_id: '<TRANSACTION_ID>' # optional
 )
 ```

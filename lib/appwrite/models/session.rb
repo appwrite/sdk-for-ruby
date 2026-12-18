@@ -33,6 +33,19 @@ module Appwrite
             attr_reader :factors
             attr_reader :secret
             attr_reader :mfa_updated_at
+            attr_reader :city
+            attr_reader :time_zone
+            attr_reader :postal_code
+            attr_reader :latitude
+            attr_reader :longitude
+            attr_reader :continent_code
+            attr_reader :weather_code
+            attr_reader :autonomous_system_number
+            attr_reader :autonomous_system_organization
+            attr_reader :connection_type
+            attr_reader :connection_usage_type
+            attr_reader :connection_organization
+            attr_reader :isp
 
             def initialize(
                 id:,
@@ -64,7 +77,20 @@ module Appwrite
                 current:,
                 factors:,
                 secret:,
-                mfa_updated_at:
+                mfa_updated_at:,
+                city: nil,
+                time_zone: nil,
+                postal_code: nil,
+                latitude: nil,
+                longitude: nil,
+                continent_code: nil,
+                weather_code: nil,
+                autonomous_system_number: nil,
+                autonomous_system_organization: nil,
+                connection_type: nil,
+                connection_usage_type: nil,
+                connection_organization: nil,
+                isp: nil
             )
                 @id = id
                 @created_at = created_at
@@ -96,6 +122,19 @@ module Appwrite
                 @factors = factors
                 @secret = secret
                 @mfa_updated_at = mfa_updated_at
+                @city = city
+                @time_zone = time_zone
+                @postal_code = postal_code
+                @latitude = latitude
+                @longitude = longitude
+                @continent_code = continent_code
+                @weather_code = weather_code
+                @autonomous_system_number = autonomous_system_number
+                @autonomous_system_organization = autonomous_system_organization
+                @connection_type = connection_type
+                @connection_usage_type = connection_usage_type
+                @connection_organization = connection_organization
+                @isp = isp
             end
 
             def self.from(map:)
@@ -130,7 +169,20 @@ module Appwrite
                     current: map["current"],
                     factors: map["factors"],
                     secret: map["secret"],
-                    mfa_updated_at: map["mfaUpdatedAt"]
+                    mfa_updated_at: map["mfaUpdatedAt"],
+                    city: map["city"],
+                    time_zone: map["timeZone"],
+                    postal_code: map["postalCode"],
+                    latitude: map["latitude"],
+                    longitude: map["longitude"],
+                    continent_code: map["continentCode"],
+                    weather_code: map["weatherCode"],
+                    autonomous_system_number: map["autonomousSystemNumber"],
+                    autonomous_system_organization: map["autonomousSystemOrganization"],
+                    connection_type: map["connectionType"],
+                    connection_usage_type: map["connectionUsageType"],
+                    connection_organization: map["connectionOrganization"],
+                    isp: map["isp"]
                 )
             end
 
@@ -165,7 +217,20 @@ module Appwrite
                     "current": @current,
                     "factors": @factors,
                     "secret": @secret,
-                    "mfaUpdatedAt": @mfa_updated_at
+                    "mfaUpdatedAt": @mfa_updated_at,
+                    "city": @city,
+                    "timeZone": @time_zone,
+                    "postalCode": @postal_code,
+                    "latitude": @latitude,
+                    "longitude": @longitude,
+                    "continentCode": @continent_code,
+                    "weatherCode": @weather_code,
+                    "autonomousSystemNumber": @autonomous_system_number,
+                    "autonomousSystemOrganization": @autonomous_system_organization,
+                    "connectionType": @connection_type,
+                    "connectionUsageType": @connection_usage_type,
+                    "connectionOrganization": @connection_organization,
+                    "isp": @isp
                 }
             end
         end

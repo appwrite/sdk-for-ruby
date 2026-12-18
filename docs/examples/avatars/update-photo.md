@@ -11,6 +11,7 @@ client = Client.new
 avatars = Avatars.new(client)
 
 result = avatars.update_photo(
-    file: InputFile.from_path('dir/file.png')
+    file: InputFile.from_path('dir/file.png'),
+    user_id: '<USER_ID>' # optional
 )
 ```

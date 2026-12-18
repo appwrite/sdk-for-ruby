@@ -11,6 +11,7 @@ client = Client.new
 locale = Locale.new(client)
 
 result = locale.list_continents(
-    total: false # optional
+    total: false, # optional
+    queries: [] # optional
 )
 ```

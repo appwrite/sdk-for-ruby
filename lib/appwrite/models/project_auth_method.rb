@@ -41,6 +41,7 @@ module Appwrite
                     Appwrite::Enums::ProjectAuthMethodId::JWT,
                     Appwrite::Enums::ProjectAuthMethodId::PHONE,
                     Appwrite::Enums::ProjectAuthMethodId::PASSKEY,
+                    Appwrite::Enums::ProjectAuthMethodId::QR,
                     Appwrite::Enums::ProjectAuthMethodId::LDAP,
                 ]
 

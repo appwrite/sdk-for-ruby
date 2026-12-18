@@ -223,6 +223,7 @@ module Appwrite
         # @param [] critical If set to true, the notification will be marked as critical. This requires the app to have the critical notification entitlement. Available only for iOS Platform.
         # @param [MessagePriority] priority Set the notification priority. &quot;normal&quot; will consider device state and may not deliver notifications immediately. &quot;high&quot; will always attempt to immediately deliver the notification.
         # @param [String] channel_id ID of the notification channel to deliver the notification on. The app must have already created a channel with this ID, otherwise the channel from the app manifest is used. Available only for Android Platform.
+        # @param [] mutable_content If set to true, iOS runs the app&#039;s notification service extension before showing the notification, so it can change the content. Pushes with an image always set it. Available only for iOS Platform.
         #
         # @return [Message]
         def create_push(
@@ -245,7 +246,8 @@ module Appwrite
             content_available: nil,
             critical: nil,
             priority: nil,
-            channel_id: nil
+            channel_id: nil,
+            mutable_content: nil
         )
             if message_id.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "messageId"')
@@ -274,6 +276,7 @@ module Appwrite
                 critical: critical,
                 priority: priority,
                 channelId: channel_id,
+                mutableContent: mutable_content,
             }
 
             api_headers = {
@@ -316,6 +319,7 @@ module Appwrite
         # @param [] critical If set to true, the notification will be marked as critical. This requires the app to have the critical notification entitlement. Available only for iOS Platform.
         # @param [MessagePriority] priority Set the notification priority. &quot;normal&quot; will consider device battery state and may send notifications later. &quot;high&quot; will always attempt to immediately deliver the notification.
         # @param [String] channel_id ID of the notification channel to deliver the notification on. The app must have already created a channel with this ID, otherwise the channel from the app manifest is used. Pass an empty string to clear it. Available only for Android platforms.
+        # @param [] mutable_content If set to true, iOS runs the app&#039;s notification service extension before showing the notification, so it can change the content. Pushes with an image always set it. Available only for iOS Platform.
         #
         # @return [Message]
         def update_push(
@@ -338,7 +342,8 @@ module Appwrite
             content_available: nil,
             critical: nil,
             priority: nil,
-            channel_id: nil
+            channel_id: nil,
+            mutable_content: nil
         )
             if message_id.nil? || message_id == ''
                 raise Appwrite::Exception.new('Missing required parameter: "messageId"')
@@ -367,6 +372,7 @@ module Appwrite
                 critical: critical,
                 priority: priority,
                 channelId: channel_id,
+                mutableContent: mutable_content,
             }
 
             api_headers = {
@@ -1936,6 +1942,100 @@ module Appwrite
                 name: name,
                 enabled: enabled,
                 customerId: customer_id,
+                apiKey: api_key,
+                from: from,
+            }
+
+            api_headers = {
+                "X-Appwrite-Project": @client.get_config('project'),
+                "content-type": 'application/json',
+                "accept": 'application/json',
+            }
+
+            @client.call(
+                method: 'PATCH',
+                path: api_path,
+                headers: api_headers,
+                params: api_params,
+                response_type: Models::Provider
+            )
+        end
+
+        # Create a new Telnyx provider.
+        #
+        # @param [String] provider_id Provider ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can&#039;t start with a special char. Max length is 36 chars.
+        # @param [String] name Provider name.
+        # @param [String] from Sender Phone number. Format this number with a leading &#039;+&#039; and a country code, e.g., +16175551212.
+        # @param [String] api_key Telnyx API key.
+        # @param [] enabled Set as enabled.
+        #
+        # @return [Provider]
+        def create_telnyx_provider(
+            provider_id:,
+            name:,
+            from: nil,
+            api_key: nil,
+            enabled: nil
+        )
+            if provider_id.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "providerId"')
+            end
+
+            if name.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "name"')
+            end
+
+            api_path = '/messaging/providers/telnyx'
+
+            api_params = {
+                providerId: provider_id,
+                name: name,
+                from: from,
+                apiKey: api_key,
+                enabled: enabled,
+            }
+
+            api_headers = {
+                "X-Appwrite-Project": @client.get_config('project'),
+                "content-type": 'application/json',
+                "accept": 'application/json',
+            }
+
+            @client.call(
+                method: 'POST',
+                path: api_path,
+                headers: api_headers,
+                params: api_params,
+                response_type: Models::Provider
+            )
+        end
+
+        # Update the Telnyx provider.
+        #
+        # @param [String] provider_id Provider ID.
+        # @param [String] name Provider name.
+        # @param [] enabled Set as enabled.
+        # @param [String] api_key Telnyx API key.
+        # @param [String] from Sender Phone number. Format this number with a leading &#039;+&#039; and a country code, e.g., +16175551212.
+        #
+        # @return [Provider]
+        def update_telnyx_provider(
+            provider_id:,
+            name: nil,
+            enabled: nil,
+            api_key: nil,
+            from: nil
+        )
+            if provider_id.nil? || provider_id == ''
+                raise Appwrite::Exception.new('Missing required parameter: "providerId"')
+            end
+
+            api_path = '/messaging/providers/telnyx/{providerId}'
+                .gsub('{providerId}', @client.encode_path(provider_id))
+
+            api_params = {
+                name: name,
+                enabled: enabled,
                 apiKey: api_key,
                 from: from,
             }

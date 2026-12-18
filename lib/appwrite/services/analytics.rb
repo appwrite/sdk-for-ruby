@@ -506,6 +506,247 @@ module Appwrite
             )
         end
 
+        # List the goals of an analytics property.
+        #
+        # @param [String] property_id Analytics property unique ID.
+        # @param [Array] queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, type, eventName
+        # @param [String] search Search term to filter your list results. Matches the goal ID, name, event name and page path. Max length: 256 chars.
+        # @param [] total When set to false, the total count returned will be 0 and will not be calculated.
+        #
+        # @return [AnalyticsGoalList]
+        def list_goals(
+            property_id:,
+            queries: nil,
+            search: nil,
+            total: nil
+        )
+            if property_id.nil? || property_id == ''
+                raise Appwrite::Exception.new('Missing required parameter: "propertyId"')
+            end
+
+            api_path = '/analytics/properties/{propertyId}/goals'
+                .gsub('{propertyId}', @client.encode_path(property_id))
+
+            api_params = {
+                queries: queries,
+                search: search,
+                total: total,
+            }
+
+            api_headers = {
+                "X-Appwrite-Project": @client.get_config('project'),
+                "accept": 'application/json',
+            }
+
+            @client.call(
+                method: 'GET',
+                path: api_path,
+                headers: api_headers,
+                params: api_params,
+                response_type: Models::AnalyticsGoalList
+            )
+        end
+
+        # Create a goal on an analytics property. An `event` goal completes on a
+        # custom event name; a `page` goal completes on a view of a matching path,
+        # where `*` matches within one path segment and `**` across segments. Either
+        # can be narrowed with `props.&lt;key&gt;` queries.
+        #
+        # @param [String] property_id Analytics property unique ID.
+        # @param [String] goal_id Unique ID. Choose a custom ID or generate a random ID with `ID.unique()`. Max length is 36 chars.
+        # @param [String] name Goal name. Max length: 128 chars.
+        # @param [AnalyticsGoalType] type Goal type: `event` matches a custom event name, `page` matches a page or screen path.
+        # @param [String] event_name Custom event name an `event` goal completes on. Max length: 64 chars.
+        # @param [String] page_path Path a `page` goal completes on, e.g. `/pricing` or `/blog/\**`. Max length: 2048 chars.
+        # @param [Array] queries Up to 5 custom prop filters the completing event must also match, e.g. `equal(&quot;props.plan&quot;, [&quot;pro&quot;])`. Allowed methods: equal, notEqual, contains, startsWith, endsWith.
+        #
+        # @return [AnalyticsGoal]
+        def create_goal(
+            property_id:,
+            goal_id:,
+            name:,
+            type:,
+            event_name: nil,
+            page_path: nil,
+            queries: nil
+        )
+            if property_id.nil? || property_id == ''
+                raise Appwrite::Exception.new('Missing required parameter: "propertyId"')
+            end
+
+            if goal_id.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "goalId"')
+            end
+
+            if name.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "name"')
+            end
+
+            if type.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "type"')
+            end
+
+            api_path = '/analytics/properties/{propertyId}/goals'
+                .gsub('{propertyId}', @client.encode_path(property_id))
+
+            api_params = {
+                goalId: goal_id,
+                name: name,
+                type: type,
+                eventName: event_name,
+                pagePath: page_path,
+                queries: queries,
+            }
+
+            api_headers = {
+                "X-Appwrite-Project": @client.get_config('project'),
+                "content-type": 'application/json',
+                "accept": 'application/json',
+            }
+
+            @client.call(
+                method: 'POST',
+                path: api_path,
+                headers: api_headers,
+                params: api_params,
+                response_type: Models::AnalyticsGoal
+            )
+        end
+
+        # Get an analytics goal by its unique ID.
+        #
+        # @param [String] property_id Analytics property unique ID.
+        # @param [String] goal_id Goal unique ID.
+        #
+        # @return [AnalyticsGoal]
+        def get_goal(
+            property_id:,
+            goal_id:
+        )
+            if property_id.nil? || property_id == ''
+                raise Appwrite::Exception.new('Missing required parameter: "propertyId"')
+            end
+
+            if goal_id.nil? || goal_id == ''
+                raise Appwrite::Exception.new('Missing required parameter: "goalId"')
+            end
+
+            api_path = '/analytics/properties/{propertyId}/goals/{goalId}'
+                .gsub('{propertyId}', @client.encode_path(property_id))
+                .gsub('{goalId}', @client.encode_path(goal_id))
+
+            api_params = {}
+
+            api_headers = {
+                "X-Appwrite-Project": @client.get_config('project'),
+                "accept": 'application/json',
+            }
+
+            @client.call(
+                method: 'GET',
+                path: api_path,
+                headers: api_headers,
+                params: api_params,
+                response_type: Models::AnalyticsGoal
+            )
+        end
+
+        # Update an analytics goal. Only the attributes you pass are changed; omitted
+        # attributes keep their current value. Switching `type` also needs the
+        # matching `eventName` or `pagePath`, and an empty value for the other.
+        #
+        # @param [String] property_id Analytics property unique ID.
+        # @param [String] goal_id Goal unique ID.
+        # @param [String] name Goal name. Max length: 128 chars.
+        # @param [AnalyticsGoalType] type Goal type: `event` matches a custom event name, `page` matches a page or screen path.
+        # @param [String] event_name Custom event name an `event` goal completes on. Max length: 64 chars.
+        # @param [String] page_path Path a `page` goal completes on, e.g. `/pricing` or `/blog/\**`. Max length: 2048 chars.
+        # @param [Array] queries Up to 5 custom prop filters the completing event must also match. Pass an empty list to remove them.
+        #
+        # @return [AnalyticsGoal]
+        def update_goal(
+            property_id:,
+            goal_id:,
+            name: nil,
+            type: nil,
+            event_name: nil,
+            page_path: nil,
+            queries: nil
+        )
+            if property_id.nil? || property_id == ''
+                raise Appwrite::Exception.new('Missing required parameter: "propertyId"')
+            end
+
+            if goal_id.nil? || goal_id == ''
+                raise Appwrite::Exception.new('Missing required parameter: "goalId"')
+            end
+
+            api_path = '/analytics/properties/{propertyId}/goals/{goalId}'
+                .gsub('{propertyId}', @client.encode_path(property_id))
+                .gsub('{goalId}', @client.encode_path(goal_id))
+
+            api_params = {
+                name: name,
+                type: type,
+                eventName: event_name,
+                pagePath: page_path,
+                queries: queries,
+            }
+
+            api_headers = {
+                "X-Appwrite-Project": @client.get_config('project'),
+                "content-type": 'application/json',
+                "accept": 'application/json',
+            }
+
+            @client.call(
+                method: 'PATCH',
+                path: api_path,
+                headers: api_headers,
+                params: api_params,
+                response_type: Models::AnalyticsGoal
+            )
+        end
+
+        # Delete an analytics goal. Its conversions are computed at read time, so no
+        # event data is removed.
+        #
+        # @param [String] property_id Analytics property unique ID.
+        # @param [String] goal_id Goal unique ID.
+        #
+        # @return []
+        def delete_goal(
+            property_id:,
+            goal_id:
+        )
+            if property_id.nil? || property_id == ''
+                raise Appwrite::Exception.new('Missing required parameter: "propertyId"')
+            end
+
+            if goal_id.nil? || goal_id == ''
+                raise Appwrite::Exception.new('Missing required parameter: "goalId"')
+            end
+
+            api_path = '/analytics/properties/{propertyId}/goals/{goalId}'
+                .gsub('{propertyId}', @client.encode_path(property_id))
+                .gsub('{goalId}', @client.encode_path(goal_id))
+
+            api_params = {}
+
+            api_headers = {
+                "X-Appwrite-Project": @client.get_config('project'),
+                "content-type": 'application/json',
+                "accept": 'application/json',
+            }
+
+            @client.call(
+                method: 'DELETE',
+                path: api_path,
+                headers: api_headers,
+                params: api_params,
+            )
+        end
+
         # Read analytics metrics (visitors, sessions, pageviews, events, bounceRate,
         # …) for a property over a date range.
         #
@@ -529,17 +770,34 @@ module Appwrite
         # Custom event props: `dimensions[]=props` ranks the prop keys seen in the
         # window, and adding `propKey` ranks the values of that one key. `queries[]`
         # filters on a prop&#039;s value with the `props.&lt;key&gt;` attribute, e.g.
-        # `equal(&quot;props.plan&quot;, [&quot;pro&quot;])`.
+        # `Query.equal(&quot;props.plan&quot;, [&quot;pro&quot;])`.
+        #
+        # Breakdown rows read from events carry `firstSeen` and `lastSeen`, the first
+        # and last event time for that value in the window. For a mobile app,
+        # `dimensions[]=props` with `propKey=appVersion` lists its releases with when
+        # each was first seen, and `Query.equal(&quot;props.appVersion&quot;, [&quot;1.2.0&quot;,
+        # &quot;1.3.0&quot;])` narrows a series or breakdown to those versions.
+        #
+        # **Totals include bots** (crawlers, AI agents, monitors). For human traffic
+        # only, filter with `Query.equal(&quot;trafficType&quot;, [&quot;human&quot;])`; break down by
+        # `trafficType`, `botCategory` or `botName` to analyse the bots.
+        #
+        # Goals: pass `goalId` to add `conversions`, `conversionEvents` and
+        # `conversionRate` to every row; `visitors` stays the row&#039;s full population.
+        # `dimensions[]=goal` returns one row per goal, with `value` the goal name,
+        # `visitors` its converters and `events` its completions. `goalId` is not
+        # available with the `entryPage` and `exitPage` breakdowns yet.
         #
         # Combining `dimensions[]` with `interval` is not supported yet. `queries[]`
         # filters the underlying events using standard Utopia query syntax.
         #
         # @param [String] property_id Analytics property unique ID.
-        # @param [Array] queries Up to 10 filter queries in Utopia syntax. Allowed attributes: country, region, city, browser, browserVersion, operatingSystem, operatingSystemVersion, device, screenSize, referrerSource, channel, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, page, hostname, trafficType, botName, botCategory, userId, eventName, and `props.&lt;key&gt;` for a custom prop. page, userId, eventName and `props.&lt;key&gt;` are only accepted alongside `interval`, or with a breakdown on a dimension other than entryPage, exitPage. Allowed methods: equal, notEqual, contains, startsWith, endsWith. Example: `queries[]=equal(&quot;country&quot;, [&quot;US&quot;])`.
+        # @param [Array] queries Up to 10 filter queries in Utopia syntax. Allowed attributes: country, region, city, browser, browserVersion, operatingSystem, operatingSystemVersion, device, screenSize, referrerSource, channel, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, page, hostname, trafficType, botName, botCategory, userId, eventName, and `props.&lt;key&gt;` for a custom prop. page, userId, eventName and `props.&lt;key&gt;` are only accepted alongside `interval`, or with a breakdown on a dimension other than entryPage, exitPage. Allowed methods: equal, notEqual, contains, startsWith, endsWith. Example: `queries[]={&quot;method&quot;:&quot;equal&quot;,&quot;attribute&quot;:&quot;country&quot;,&quot;values&quot;:[&quot;US&quot;]}`, which the SDKs build with `Query.equal(&quot;country&quot;, [&quot;US&quot;])`.
         # @param [AnalyticsInterval] interval Time bucket size. Omit (null) for a flat aggregate over the whole window. Allowed: 1h, 1d, 1w, 1m.
-        # @param [Array] dimensions Dimension to break the metrics down by. One at most for now; the parameter is a list so that cap can be raised without a breaking change. Allowed: country, region, city, browser, browserVersion, operatingSystem, operatingSystemVersion, device, screenSize, referrerSource, channel, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, page, hostname, entryPage, exitPage, trafficType, botName, botCategory, userId, eventName, props.
+        # @param [Array] dimensions Dimension to break the metrics down by. One at most for now; the parameter is a list so that cap can be raised without a breaking change. Allowed: country, region, city, browser, browserVersion, operatingSystem, operatingSystemVersion, device, screenSize, referrerSource, channel, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, page, hostname, entryPage, exitPage, trafficType, botName, botCategory, userId, eventName, props, goal.
         # @param [String] prop_key Custom prop key whose values to rank, with `dimensions[]=props`. Omit to rank the prop keys themselves.
-        # @param [String] date_range Date range shorthand (e.g. 7d, 30d). Ignored for any bound you supply explicitly via startAt/endAt.
+        # @param [String] goal_id Goal whose conversions to add to every row. Omit for no conversion columns.
+        # @param [String] date_range Date range shorthand: `&lt;N&gt;h`, `&lt;N&gt;d`, `&lt;N&gt;w`, `&lt;N&gt;m` or `&lt;N&gt;mo` (calendar months), or `all` for everything the plan retains. Ignored when you pass `startAt`; with `endAt` alone, the range ends at `endAt`. The response echoes the window read in `startAt` and `endAt`.
         # @param [String] start_at Explicit window start in ISO 8601. Defaults to endAt minus dateRange.
         # @param [String] end_at Explicit window end in ISO 8601. Defaults to the current time.
         # @param [Integer] limit Maximum number of ranked values to return.
@@ -552,6 +810,7 @@ module Appwrite
             interval: nil,
             dimensions: nil,
             prop_key: nil,
+            goal_id: nil,
             date_range: nil,
             start_at: nil,
             end_at: nil,
@@ -570,6 +829,7 @@ module Appwrite
                 interval: interval,
                 dimensions: dimensions,
                 propKey: prop_key,
+                goalId: goal_id,
                 dateRange: date_range,
                 startAt: start_at,
                 endAt: end_at,

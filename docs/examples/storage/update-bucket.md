@@ -19,7 +19,7 @@ result = storage.update_bucket(
     permissions: [Permission.read(Role.any())], # optional
     file_security: false, # optional
     enabled: false, # optional
-    maximum_file_size: 1, # optional
+    maximum_file_size: 0, # optional
     allowed_file_extensions: [], # optional
     compression: Compression::NONE, # optional
     encryption: false, # optional

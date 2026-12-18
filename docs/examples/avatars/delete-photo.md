@@ -10,5 +10,7 @@ client = Client.new
 
 avatars = Avatars.new(client)
 
-result = avatars.delete_photo()
+result = avatars.delete_photo(
+    user_id: '<USER_ID>' # optional
+)
 ```

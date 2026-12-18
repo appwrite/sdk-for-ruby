@@ -4,6 +4,7 @@ module Appwrite
             FUNCTION = 'function'
             SITE = 'site'
             DEDICATEDDATABASE = 'dedicatedDatabase'
+            SANDBOX = 'sandbox'
         end
     end
 end

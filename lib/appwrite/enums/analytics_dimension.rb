@@ -27,6 +27,7 @@ module Appwrite
             USERID = 'userId'
             EVENTNAME = 'eventName'
             PROPS = 'props'
+            GOAL = 'goal'
         end
     end
 end

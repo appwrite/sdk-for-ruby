@@ -9,6 +9,7 @@ module Appwrite
             attr_reader :name
             attr_reader :total
             attr_reader :prefs
+            attr_reader :sso_required
 
             def initialize(
                 id:,
@@ -16,7 +17,8 @@ module Appwrite
                 updated_at:,
                 name:,
                 total:,
-                prefs:
+                prefs:,
+                sso_required:
             )
                 @id = id
                 @created_at = created_at
@@ -24,17 +26,19 @@ module Appwrite
                 @name = name
                 @total = total
                 @prefs = prefs
+                @sso_required = sso_required
             end
 
             def self.from(map:)
-                map = { "$id" => "", "$createdAt" => "", "$updatedAt" => "", "name" => "", "total" => 0 }.merge(map)
+                map = { "$id" => "", "$createdAt" => "", "$updatedAt" => "", "name" => "", "total" => 0, "ssoRequired" => false }.merge(map)
                 Team.new(
                     id: map["$id"],
                     created_at: map["$createdAt"],
                     updated_at: map["$updatedAt"],
                     name: map["name"],
                     total: map["total"],
-                    prefs: Preferences.from(map: map["prefs"])
+                    prefs: Preferences.from(map: map["prefs"]),
+                    sso_required: map["ssoRequired"]
                 )
             end
 
@@ -45,7 +49,8 @@ module Appwrite
                     "$updatedAt": @updated_at,
                     "name": @name,
                     "total": @total,
-                    "prefs": @prefs.to_map
+                    "prefs": @prefs.to_map,
+                    "ssoRequired": @sso_required
                 }
             end
         end

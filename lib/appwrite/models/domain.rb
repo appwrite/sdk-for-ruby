@@ -14,6 +14,8 @@ module Appwrite
             attr_reader :auto_renewal
             attr_reader :renewal_price
             attr_reader :transfer_status
+            attr_reader :registrant_verification_email
+            attr_reader :registrant_verification_deadline
             attr_reader :team_id
             attr_reader :dns_records
 
@@ -29,6 +31,8 @@ module Appwrite
                 auto_renewal:,
                 renewal_price:,
                 transfer_status: nil,
+                registrant_verification_email: nil,
+                registrant_verification_deadline: nil,
                 team_id:,
                 dns_records:
             )
@@ -43,6 +47,8 @@ module Appwrite
                 @auto_renewal = auto_renewal
                 @renewal_price = renewal_price
                 @transfer_status = transfer_status.nil? ? transfer_status : validate_transfer_status(transfer_status)
+                @registrant_verification_email = registrant_verification_email
+                @registrant_verification_deadline = registrant_verification_deadline
                 @team_id = team_id
                 @dns_records = dns_records
             end
@@ -61,6 +67,8 @@ module Appwrite
                     auto_renewal: map["autoRenewal"],
                     renewal_price: map["renewalPrice"],
                     transfer_status: map["transferStatus"],
+                    registrant_verification_email: map["registrantVerificationEmail"],
+                    registrant_verification_deadline: map["registrantVerificationDeadline"],
                     team_id: map["teamId"],
                     dns_records: map["dnsRecords"].map { |it| DnsRecord.from(map: it) }
                 )
@@ -79,6 +87,8 @@ module Appwrite
                     "autoRenewal": @auto_renewal,
                     "renewalPrice": @renewal_price,
                     "transferStatus": @transfer_status,
+                    "registrantVerificationEmail": @registrant_verification_email,
+                    "registrantVerificationDeadline": @registrant_verification_deadline,
                     "teamId": @team_id,
                     "dnsRecords": @dns_records.map { |it| it.to_map }
                 }

@@ -38,15 +38,18 @@ module Appwrite
         # 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes).
         #
         # @param [] total When set to false, the total count returned will be 0 and will not be calculated.
+        # @param [Array] queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: code, name
         #
         # @return [LocaleCodeList]
         def list_codes(
-            total: nil
+            total: nil,
+            queries: nil
         )
             api_path = '/locale/codes'
 
             api_params = {
                 total: total,
+                queries: queries,
             }
 
             api_headers = {
@@ -67,15 +70,18 @@ module Appwrite
         # supported language.
         #
         # @param [] total When set to false, the total count returned will be 0 and will not be calculated.
+        # @param [Array] queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, code
         #
         # @return [ContinentList]
         def list_continents(
-            total: nil
+            total: nil,
+            queries: nil
         )
             api_path = '/locale/continents'
 
             api_params = {
                 total: total,
+                queries: queries,
             }
 
             api_headers = {
@@ -96,15 +102,18 @@ module Appwrite
         # supported language.
         #
         # @param [] total When set to false, the total count returned will be 0 and will not be calculated.
+        # @param [Array] queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, code
         #
         # @return [CountryList]
         def list_countries(
-            total: nil
+            total: nil,
+            queries: nil
         )
             api_path = '/locale/countries'
 
             api_params = {
                 total: total,
+                queries: queries,
             }
 
             api_headers = {
@@ -125,15 +134,18 @@ module Appwrite
         # locale header to get the data in a supported language.
         #
         # @param [] total When set to false, the total count returned will be 0 and will not be calculated.
+        # @param [Array] queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, code
         #
         # @return [CountryList]
         def list_countries_eu(
-            total: nil
+            total: nil,
+            queries: nil
         )
             api_path = '/locale/countries/eu'
 
             api_params = {
                 total: total,
+                queries: queries,
             }
 
             api_headers = {
@@ -154,15 +166,18 @@ module Appwrite
         # data in a supported language.
         #
         # @param [] total When set to false, the total count returned will be 0 and will not be calculated.
+        # @param [Array] queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: code, countryCode, countryName
         #
         # @return [PhoneList]
         def list_countries_phones(
-            total: nil
+            total: nil,
+            queries: nil
         )
             api_path = '/locale/countries/phones'
 
             api_params = {
                 total: total,
+                queries: queries,
             }
 
             api_headers = {
@@ -184,15 +199,18 @@ module Appwrite
         # header to get the data in a supported language.
         #
         # @param [] total When set to false, the total count returned will be 0 and will not be calculated.
+        # @param [Array] queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: symbol, name, symbolNative, decimalDigits, rounding, code, namePlural
         #
         # @return [CurrencyList]
         def list_currencies(
-            total: nil
+            total: nil,
+            queries: nil
         )
             api_path = '/locale/currencies'
 
             api_params = {
                 total: total,
+                queries: queries,
             }
 
             api_headers = {
@@ -213,15 +231,18 @@ module Appwrite
         # in English, and name in the respective language.
         #
         # @param [] total When set to false, the total count returned will be 0 and will not be calculated.
+        # @param [Array] queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, code, nativeName
         #
         # @return [LanguageList]
         def list_languages(
-            total: nil
+            total: nil,
+            queries: nil
         )
             api_path = '/locale/languages'
 
             api_params = {
                 total: total,
+                queries: queries,
             }
 
             api_headers = {

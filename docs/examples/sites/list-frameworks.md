@@ -11,6 +11,7 @@ client = Client.new
 sites = Sites.new(client)
 
 result = sites.list_frameworks(
-    total: false # optional
+    total: false, # optional
+    queries: [] # optional
 )
 ```

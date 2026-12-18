@@ -42,7 +42,7 @@ module Appwrite
         #
         # @param [String] database_id Database ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can&#039;t start with a special char. Max length is 36 chars.
         # @param [String] name Database display name. Max length: 128 chars.
-        # @param [String] version Database engine version. Defaults to latest for selected engine.
+        # @param [String] version Database engine version. Omit to use the recommended default version for the selected engine, which may be lower than the latest supported version.
         # @param [String] specification Specification identifier. Drives the allocated CPU, memory, storage, storage class, and connection ceiling.
         # @param [Integer] replicas Number of high availability replicas (0-5). High availability is enabled when greater than 0.
         # @param [String] sync_mode Replication sync mode preference. Allowed values: async, sync, quorum.

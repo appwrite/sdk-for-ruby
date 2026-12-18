@@ -8,6 +8,7 @@ module Appwrite
             attr_reader :currency
             attr_reader :price
             attr_reader :value
+            attr_reader :multiplier
             attr_reader :invoice_desc
 
             def initialize(
@@ -16,6 +17,7 @@ module Appwrite
                 currency:,
                 price:,
                 value:,
+                multiplier: nil,
                 invoice_desc:
             )
                 @name = name
@@ -23,6 +25,7 @@ module Appwrite
                 @currency = currency
                 @price = price
                 @value = value
+                @multiplier = multiplier
                 @invoice_desc = invoice_desc
             end
 
@@ -34,6 +37,7 @@ module Appwrite
                     currency: map["currency"],
                     price: map["price"],
                     value: map["value"],
+                    multiplier: map["multiplier"],
                     invoice_desc: map["invoiceDesc"]
                 )
             end
@@ -45,6 +49,7 @@ module Appwrite
                     "currency": @currency,
                     "price": @price,
                     "value": @value,
+                    "multiplier": @multiplier,
                     "invoiceDesc": @invoice_desc
                 }
             end

@@ -48,7 +48,7 @@ module Appwrite
         # @param [Array] permissions An array of permission strings. By default, no user is granted with any permissions. [Learn more about permissions](https://appwrite.io/docs/permissions).
         # @param [] file_security Enables configuring permissions for individual file. A user needs one of file or bucket level permissions to access a file. [Learn more about permissions](https://appwrite.io/docs/permissions).
         # @param [] enabled Is bucket enabled? When set to &#039;disabled&#039;, users cannot access the files in this bucket but Server SDKs with and API key can still access the bucket. No files are lost when this is toggled.
-        # @param [Integer] maximum_file_size Maximum file size allowed in bytes. Maximum allowed value is 5GB.
+        # @param [Integer] maximum_file_size Maximum file size allowed in bytes. Maximum allowed value is 5GB. Set to 0 to use the server or plan limit.
         # @param [Array] allowed_file_extensions Allowed file extensions. Maximum of 100 extensions are allowed, each 64 characters long.
         # @param [Compression] compression Compression algorithm chosen for compression. Can be one of none,  [gzip](https://en.wikipedia.org/wiki/Gzip), or [zstd](https://en.wikipedia.org/wiki/Zstd), For file size above 20MB compression is skipped even if it&#039;s enabled
         # @param [] encryption Is encryption enabled? Files of any size are encrypted.
@@ -151,14 +151,14 @@ module Appwrite
         # @param [String] bucket_id Bucket unique ID.
         # @param [String] name Bucket name
         # @param [Array] permissions An array of permission strings. By default, the current permissions are inherited. [Learn more about permissions](https://appwrite.io/docs/permissions).
-        # @param [] file_security Enables configuring permissions for individual file. A user needs one of file or bucket level permissions to access a file. [Learn more about permissions](https://appwrite.io/docs/permissions).
-        # @param [] enabled Is bucket enabled? When set to &#039;disabled&#039;, users cannot access the files in this bucket but Server SDKs with and API key can still access the bucket. No files are lost when this is toggled.
-        # @param [Integer] maximum_file_size Maximum file size allowed in bytes. Maximum allowed value is 5GB.
-        # @param [Array] allowed_file_extensions Allowed file extensions. Maximum of 100 extensions are allowed, each 64 characters long.
-        # @param [Compression] compression Compression algorithm chosen for compression. Can be one of none, [gzip](https://en.wikipedia.org/wiki/Gzip), or [zstd](https://en.wikipedia.org/wiki/Zstd), For file size above 20MB compression is skipped even if it&#039;s enabled
-        # @param [] encryption Is encryption enabled? Files of any size are encrypted.
-        # @param [] antivirus Is virus scanning enabled? For file size above 20MB AntiVirus scanning is skipped even if it&#039;s enabled
-        # @param [] transformations Are image transformations enabled?
+        # @param [] file_security Enables configuring permissions for individual file. A user needs one of file or bucket level permissions to access a file. By default, the current setting is kept. [Learn more about permissions](https://appwrite.io/docs/permissions).
+        # @param [] enabled Is bucket enabled? When set to &#039;disabled&#039;, users cannot access the files in this bucket but Server SDKs with and API key can still access the bucket. No files are lost when this is toggled. By default, the current setting is kept.
+        # @param [Integer] maximum_file_size Maximum file size allowed in bytes. Maximum allowed value is 5GB. Set to 0 to use the server or plan limit. By default, the current limit is kept.
+        # @param [Array] allowed_file_extensions Allowed file extensions. Maximum of 100 extensions are allowed, each 64 characters long. By default, the current list is kept.
+        # @param [Compression] compression Compression algorithm chosen for compression. Can be one of none, [gzip](https://en.wikipedia.org/wiki/Gzip), or [zstd](https://en.wikipedia.org/wiki/Zstd), For file size above 20MB compression is skipped even if it&#039;s enabled. By default, the current setting is kept.
+        # @param [] encryption Is encryption enabled? Files of any size are encrypted. By default, the current setting is kept.
+        # @param [] antivirus Is virus scanning enabled? For file size above 20MB AntiVirus scanning is skipped even if it&#039;s enabled. By default, the current setting is kept.
+        # @param [] transformations Are image transformations enabled? By default, the current setting is kept.
         # @param [String] description Optional description for the bucket.
         # @param [] strip_metadata Remove metadata such as location, device and capture time from uploaded images. The color profile and orientation are kept. For file size above 20MB metadata is not removed even if it&#039;s enabled. By default, the current setting is kept.
         #

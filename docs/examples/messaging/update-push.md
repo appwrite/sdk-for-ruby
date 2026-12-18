@@ -31,6 +31,7 @@ result = messaging.update_push(
     content_available: false, # optional
     critical: false, # optional
     priority: MessagePriority::NORMAL, # optional
-    channel_id: '<CHANNEL_ID>' # optional
+    channel_id: '<CHANNEL_ID>', # optional
+    mutable_content: false # optional
 )
 ```

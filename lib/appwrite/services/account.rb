@@ -866,8 +866,10 @@ module Appwrite
         end
 
         # Generate recovery codes as backup for MFA flow. It&#039;s recommended to
-        # generate and show then immediately after user successfully adds their
-        # authehticator. Recovery codes can be used as a MFA verification type in
+        # generate and show them immediately after the user successfully adds their
+        # authenticator. Once MFA is enabled on the account, a recent MFA challenge
+        # is required to generate them. Recovery codes can be used as a MFA
+        # verification type in
         # [createMfaChallenge](/docs/references/cloud/client-web/account#createMfaChallenge)
         # method.
         #
@@ -2223,7 +2225,7 @@ module Appwrite
         # about session
         # limits](https://appwrite.io/docs/authentication-security#limits).
         #
-        # @param [OAuthProvider] provider OAuth2 Provider. Currently, supported providers are: amazon, apple, appwrite, atlassian, auth0, authentik, autodesk, bitbucket, bitly, box, cloudflare, dailymotion, discord, disqus, dropbox, etsy, facebook, figma, fusionauth, github, gitlab, google, huggingface, instagram, kakao, keycloak, kick, line, linear, linkedin, microsoft, naver, netlify, notion, oidc, okta, patreon, paypal, paypalSandbox, podio, railway, reddit, resend, roblox, salesforce, slack, spotify, strava, stripe, tiktok, tradeshift, tradeshiftBox, twitch, vercel, vipps, vippsSandbox, vk, webflow, wordpress, workos, x, yahoo, yammer, yandex, zoho, zoom.
+        # @param [OAuthProvider] provider OAuth2 Provider. Currently, supported providers are: amazon, apple, appwrite, atlassian, auth0, authentik, autodesk, bird, bitbucket, bitly, box, clerk, cloudflare, dailymotion, discord, disqus, dropbox, etsy, facebook, figma, fusionauth, github, gitlab, google, huggingface, instagram, kakao, keycloak, kick, line, linear, linkedin, microsoft, naver, netlify, notion, oidc, okta, patreon, paypal, paypalSandbox, podio, railway, reddit, resend, roblox, salesforce, slack, spotify, strava, stripe, supabase, tiktok, tradeshift, tradeshiftBox, twitch, vercel, vipps, vippsSandbox, vk, webflow, wordpress, workos, x, yahoo, yammer, yandex, zoho, zoom.
         # @param [String] success URL to redirect back to your app after a successful login attempt.  Only URLs from hostnames in your project&#039;s platform list are allowed. This requirement helps to prevent an [open redirect](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) attack against your project API.
         # @param [String] failure URL to redirect back to your app after a failed login attempt.  Only URLs from hostnames in your project&#039;s platform list are allowed. This requirement helps to prevent an [open redirect](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) attack against your project API.
         # @param [Array] scopes A list of custom OAuth2 scopes. Check each provider internal docs for a list of supported scopes. Maximum of 100 scopes are allowed, each 4096 characters long.
@@ -2395,6 +2397,191 @@ module Appwrite
             )
         end
 
+        # Start signing in on this device by approving the sign-in from another
+        # device where the user is already signed in. Show the returned `url` as a QR
+        # code, for example with the [QR code
+        # avatar](/docs/references/cloud/client-web/avatars#getQR), and keep the
+        # returned `secret` on this device. The signed-in device scans the code,
+        # reads the request with [Get QR
+        # token](/docs/references/cloud/client-web/account#getQRToken) and approves
+        # or rejects it with [Update QR token
+        # status](/docs/references/cloud/client-web/account#updateQRTokenStatus).
+        # Meanwhile, poll [Get QR token
+        # status](/docs/references/cloud/client-web/account#getQRTokenStatus) with
+        # the token ID and secret, or subscribe to the `qrTokens.{tokenId}`
+        # [Realtime](/docs/apis/realtime) channel. Once the status is `approved`,
+        # exchange the token ID and secret for a session with [Create
+        # session](/docs/references/cloud/client-web/account#createSession). The
+        # token expires after 5 minutes.
+        #
+        # @param [String] url URL the QR code opens on the signed-in device. The token ID is added to it as the `tokenId` query parameter. Only URLs from hostnames in your project platform list are allowed. This requirement helps to prevent an [open redirect](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) attack against your project API.
+        # @param [] phrase Toggle for security phrase. If enabled, a randomly generated phrase is included in the response and shown to the user who approves the sign-in. Confirming phrases match increases the security of your authentication flow.
+        #
+        # @return [QrToken]
+        def create_qr_token(
+            url:,
+            phrase: nil
+        )
+            if url.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "url"')
+            end
+
+            api_path = '/account/tokens/qr'
+
+            api_params = {
+                url: url,
+                phrase: phrase,
+            }
+
+            api_headers = {
+                "X-Appwrite-Project": @client.get_config('project'),
+                "content-type": 'application/json',
+                "accept": 'application/json',
+            }
+
+            @client.call(
+                method: 'POST',
+                path: api_path,
+                headers: api_headers,
+                params: api_params,
+                response_type: Models::QrToken
+            )
+        end
+
+        # Get a QR token by its unique ID, as the signed-in user who scanned its QR
+        # code. The response describes the device asking to be signed in, its IP,
+        # country, browser and operating system, and the security phrase if one was
+        # requested. Show these to the user before they approve or reject the sign-in
+        # with [Update QR token
+        # status](/docs/references/cloud/client-web/account#updateQRTokenStatus). The
+        # secret is never included.
+        #
+        # @param [String] token_id QR token ID, the `tokenId` query parameter of the scanned URL.
+        #
+        # @return [QrToken]
+        def get_qr_token(
+            token_id:
+        )
+            if token_id.nil? || token_id == ''
+                raise Appwrite::Exception.new('Missing required parameter: "tokenId"')
+            end
+
+            api_path = '/account/tokens/qr/{tokenId}'
+                .gsub('{tokenId}', @client.encode_path(token_id))
+
+            api_params = {}
+
+            api_headers = {
+                "X-Appwrite-Project": @client.get_config('project'),
+                "accept": 'application/json',
+            }
+
+            @client.call(
+                method: 'GET',
+                path: api_path,
+                headers: api_headers,
+                params: api_params,
+                response_type: Models::QrToken
+            )
+        end
+
+        # Get the status of a QR token from the device that created it, using the
+        # token ID and the secret returned by [Create QR
+        # token](/docs/references/cloud/client-web/account#createQRToken). Poll this
+        # endpoint every few seconds while the QR code is shown, or subscribe to the
+        # `qrTokens.{tokenId}` [Realtime](/docs/apis/realtime) channel and call it
+        # once after each time you connect, to catch a decision made before you were
+        # listening. The status is `pending` until the signed-in user decides, then
+        # `approved` or `rejected`, and `expired` if nobody decided in time. Once it
+        # is `approved`, the response includes the ID of the user who approved, and
+        # the token ID and secret can be exchanged for a session with [Create
+        # session](/docs/references/cloud/client-web/account#createSession).
+        #
+        # @param [String] token_id QR token ID.
+        # @param [String] secret QR token secret, returned when the token was created.
+        #
+        # @return [QrTokenApproval]
+        def get_qr_token_status(
+            token_id:,
+            secret:
+        )
+            if token_id.nil? || token_id == ''
+                raise Appwrite::Exception.new('Missing required parameter: "tokenId"')
+            end
+
+            if secret.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "secret"')
+            end
+
+            api_path = '/account/tokens/qr/{tokenId}/status'
+                .gsub('{tokenId}', @client.encode_path(token_id))
+
+            api_params = {
+                secret: secret,
+            }
+
+            api_headers = {
+                "X-Appwrite-Project": @client.get_config('project'),
+                "accept": 'application/json',
+            }
+
+            @client.call(
+                method: 'GET',
+                path: api_path,
+                headers: api_headers,
+                params: api_params,
+                response_type: Models::QrTokenApproval
+            )
+        end
+
+        # Approve or reject a QR token as the signed-in user. Approving lets the
+        # device that created the token sign in as this user: it exchanges the token
+        # ID and its secret for a session with [Create
+        # session](/docs/references/cloud/client-web/account#createSession). If the
+        # user has MFA enabled, they can only approve from a session that completed
+        # it, and the new session does not ask for a second factor again. Only a
+        # pending token that has not expired can be updated, and the first decision
+        # is final. Before approving, show the user the device details from [Get QR
+        # token](/docs/references/cloud/client-web/account#getQRToken).
+        #
+        # @param [String] token_id QR token ID, the `tokenId` query parameter of the scanned URL.
+        # @param [QRTokenStatus] status New status of the QR token. Can be one of: approved, rejected.
+        #
+        # @return [QrToken]
+        def update_qr_token_status(
+            token_id:,
+            status:
+        )
+            if token_id.nil? || token_id == ''
+                raise Appwrite::Exception.new('Missing required parameter: "tokenId"')
+            end
+
+            if status.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "status"')
+            end
+
+            api_path = '/account/tokens/qr/{tokenId}/status'
+                .gsub('{tokenId}', @client.encode_path(token_id))
+
+            api_params = {
+                status: status,
+            }
+
+            api_headers = {
+                "X-Appwrite-Project": @client.get_config('project'),
+                "content-type": 'application/json',
+                "accept": 'application/json',
+            }
+
+            @client.call(
+                method: 'PATCH',
+                path: api_path,
+                headers: api_headers,
+                params: api_params,
+                response_type: Models::QrToken
+            )
+        end
+
         # Use this endpoint to send a verification message to your user email address
         # to confirm they are the valid owners of that address. Both the **userId**
         # and **secret** arguments will be passed as query parameters to the URL you
@@ -2403,7 +2590,7 @@ module Appwrite
         # verification process by verifying both the **userId** and **secret**
         # parameters. Learn more about how to [complete the verification
         # process](https://appwrite.io/docs/references/cloud/client-web/account#updateVerification).
-        # The verification link sent to the user&#039;s email address is valid for 7 days.
+        # The verification link sent to the user&#039;s email address is valid for 1 hour.
         #
         # Please note that in order to avoid a [Redirect
         # Attack](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md),
@@ -2453,7 +2640,7 @@ module Appwrite
         # verification process by verifying both the **userId** and **secret**
         # parameters. Learn more about how to [complete the verification
         # process](https://appwrite.io/docs/references/cloud/client-web/account#updateVerification).
-        # The verification link sent to the user&#039;s email address is valid for 7 days.
+        # The verification link sent to the user&#039;s email address is valid for 1 hour.
         #
         # Please note that in order to avoid a [Redirect
         # Attack](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md),
@@ -2675,8 +2862,7 @@ module Appwrite
         # [accountUpdatePhone](https://appwrite.io/docs/references/cloud/client-web/account#updatePhone)
         # endpoint. Learn more about how to [complete the verification
         # process](https://appwrite.io/docs/references/cloud/client-web/account#updatePhoneVerification).
-        # The verification code sent to the user&#039;s phone number is valid for 15
-        # minutes.
+        # The verification code sent to the user&#039;s phone number is valid for 1 hour.
         #
         #
         # @return [Token]

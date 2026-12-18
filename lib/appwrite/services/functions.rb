@@ -54,14 +54,14 @@ module Appwrite
         # @param [String] schedule Schedule CRON syntax. Cannot be combined with interval.
         # @param [Integer] timeout Function maximum execution time in seconds.
         # @param [] enabled Is function enabled? When set to &#039;disabled&#039;, users cannot access the function but Server SDKs with and API key can still access the function. No data is lost when this is toggled.
-        # @param [] logging When disabled, executions will exclude logs and errors, and will be slightly faster. Disabled by default.
+        # @param [] logging When disabled, executions will exclude logs and errors, and will be slightly faster.
         # @param [String] entrypoint Entrypoint File. This path is relative to the &quot;providerRootDirectory&quot;.
         # @param [String] commands Build Commands.
         # @param [Array] scopes List of scopes allowed for API key auto-generated for every execution. Maximum of 200 scopes are allowed.
         # @param [String] installation_id Appwrite Installation ID for VCS (Version Control System) deployment.
         # @param [String] provider_repository_id Repository ID of the repo linked to the function.
         # @param [String] provider_branch Production branch for the repo linked to the function.
-        # @param [] provider_silent_mode Is the VCS (Version Control System) connection in silent mode for the repo linked to the function? In silent mode, no comments or checks are posted to commits and pull requests.
+        # @param [] provider_silent_mode Is the VCS (Version Control System) connection in silent mode for the repo linked to the function? In silent mode, comments will not be made on commits and pull requests.
         # @param [String] provider_root_directory Path to function code in the linked repo.
         # @param [Array] provider_branches List of branch name patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all branches.
         # @param [Array] provider_paths List of file path patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all file changes.
@@ -70,10 +70,6 @@ module Appwrite
         # @param [Integer] deployment_retention Days to keep non-active deployments before deletion. Value 0 keeps all deployments unless the server applies a default retention.
         # @param [Integer] interval Minutes between scheduled executions. Appwrite picks when within each interval the function runs. Use 0 to disable. Cannot be combined with schedule.
         # @param [String] description Optional description for the function.
-        # @param [] provider_comments Post a build summary on pull requests for the repo linked to the function. Commit statuses are still reported when disabled. Ignored in silent mode.
-        # @param [] provider_deployments Deploy every push that matches the branch and path rules for the repo linked to the function. When disabled, deploy manually.
-        # @param [] provider_statuses Report the build status on each commit for the repo linked to the function. Ignored in silent mode.
-        # @param [String] framework Web framework the function runs, such as `express`. The function&#039;s code is then an app of that framework, listening on the `PORT` environment variable. Leave empty for a function written for the Appwrite runtime.
         #
         # @return [Function]
         def create(
@@ -100,11 +96,7 @@ module Appwrite
             runtime_specification: nil,
             deployment_retention: nil,
             interval: nil,
-            description: nil,
-            provider_comments: nil,
-            provider_deployments: nil,
-            provider_statuses: nil,
-            framework: nil
+            description: nil
         )
             if function_id.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "functionId"')
@@ -145,10 +137,6 @@ module Appwrite
                 deploymentRetention: deployment_retention,
                 interval: interval,
                 description: description,
-                providerComments: provider_comments,
-                providerDeployments: provider_deployments,
-                providerStatuses: provider_statuses,
-                framework: framework,
             }
 
             api_headers = {
@@ -166,53 +154,18 @@ module Appwrite
             )
         end
 
-        # List the web frameworks functions can run on this server, such as Express,
-        # with the runtimes each one supports.
-        #
-        # @param [Array] queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: key, name, runtimes
-        # @param [] total When set to false, the total count returned will be 0 and will not be calculated.
-        #
-        # @return [FunctionFrameworkList]
-        def list_frameworks(
-            queries: nil,
-            total: nil
-        )
-            api_path = '/functions/frameworks'
-
-            api_params = {
-                queries: queries,
-                total: total,
-            }
-
-            api_headers = {
-                "X-Appwrite-Project": @client.get_config('project'),
-                "accept": 'application/json',
-            }
-
-            @client.call(
-                method: 'GET',
-                path: api_path,
-                headers: api_headers,
-                params: api_params,
-                response_type: Models::FunctionFrameworkList
-            )
-        end
-
         # Get a list of all runtimes that are currently active on your instance.
         #
         # @param [] total When set to false, the total count returned will be 0 and will not be calculated.
-        # @param [Array] queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: key, name, version, base, image, logo, supports
         #
         # @return [RuntimeList]
         def list_runtimes(
-            total: nil,
-            queries: nil
+            total: nil
         )
             api_path = '/functions/runtimes'
 
             api_params = {
                 total: total,
-                queries: queries,
             }
 
             api_headers = {
@@ -308,7 +261,7 @@ module Appwrite
         # @param [String] installation_id Appwrite Installation ID for VCS (Version Controle System) deployment.
         # @param [String] provider_repository_id Repository ID of the repo linked to the function
         # @param [String] provider_branch Production branch for the repo linked to the function
-        # @param [] provider_silent_mode Is the VCS (Version Control System) connection in silent mode for the repo linked to the function? In silent mode, no comments or checks are posted to commits and pull requests.
+        # @param [] provider_silent_mode Is the VCS (Version Control System) connection in silent mode for the repo linked to the function? In silent mode, comments will not be made on commits and pull requests.
         # @param [String] provider_root_directory Path to function code in the linked repo.
         # @param [Array] provider_branches List of branch name patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all branches.
         # @param [Array] provider_paths List of file path patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all file changes.
@@ -317,10 +270,6 @@ module Appwrite
         # @param [Integer] deployment_retention Days to keep non-active deployments before deletion. Value 0 keeps all deployments unless the server applies a default retention.
         # @param [Integer] interval Minutes between scheduled executions. Appwrite picks when within each interval the function runs. Use 0 to disable. Cannot be combined with schedule. When omitted, the current interval is kept unless schedule is set.
         # @param [String] description Optional description for the function.
-        # @param [] provider_comments Post a build summary on pull requests for the repo linked to the function. Commit statuses are still reported when disabled. Ignored in silent mode.
-        # @param [] provider_deployments Deploy every push that matches the branch and path rules for the repo linked to the function. When disabled, deploy manually.
-        # @param [] provider_statuses Report the build status on each commit for the repo linked to the function. Ignored in silent mode.
-        # @param [String] framework Web framework the function runs, such as `express`. The function&#039;s code is then an app of that framework, listening on the `PORT` environment variable. Set to an empty string for a function written for the Appwrite runtime.
         # @param [] email_enabled Enable inbound email triggering for this function. When false or omitted on create, SMTP recipients are rejected. Opt-in; default is off.
         #
         # @return [Function]
@@ -349,10 +298,6 @@ module Appwrite
             deployment_retention: nil,
             interval: nil,
             description: nil,
-            provider_comments: nil,
-            provider_deployments: nil,
-            provider_statuses: nil,
-            framework: nil,
             email_enabled: nil
         )
             if function_id.nil? || function_id == ''
@@ -390,10 +335,6 @@ module Appwrite
                 deploymentRetention: deployment_retention,
                 interval: interval,
                 description: description,
-                providerComments: provider_comments,
-                providerDeployments: provider_deployments,
-                providerStatuses: provider_statuses,
-                framework: framework,
                 emailEnabled: email_enabled,
             }
 
@@ -530,15 +471,15 @@ module Appwrite
         # version of your code function. To execute your newly uploaded code, you&#039;ll
         # need to update the function&#039;s deployment to use your new deployment UID.
         #
-        # This endpoint accepts a tar or tar.gz file containing your code. Make sure
-        # to include any dependencies your code has within the archive. You can learn
-        # more about code packaging in the [Appwrite Cloud Functions
+        # This endpoint accepts a tar.gz file compressed with your code. Make sure to
+        # include any dependencies your code has within the compressed file. You can
+        # learn more about code packaging in the [Appwrite Cloud Functions
         # tutorial](https://appwrite.io/docs/functions).
         #
         # Use the &quot;command&quot; param to set the entrypoint used to execute your code.
         #
         # @param [String] function_id Function ID.
-        # @param [file] code Tar or gzip-compressed tar file with your code package. When used with the Appwrite CLI, pass the path to your code directory, and the CLI will automatically package your code. Use a path that is within the current directory.
+        # @param [file] code Gzip file with your code package. When used with the Appwrite CLI, pass the path to your code directory, and the CLI will automatically package your code. Use a path that is within the current directory.
         # @param [] activate Automatically activate the deployment when it is finished building.
         # @param [String] entrypoint Entrypoint File.
         # @param [String] commands Build Commands.

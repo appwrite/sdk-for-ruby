@@ -150,9 +150,9 @@ module Appwrite
         # @param [String] name Webhook name. Max length: 128 chars.
         # @param [String] url Webhook URL.
         # @param [Array] events Events list. Maximum of 100 events are allowed.
-        # @param [] enabled Enable or disable a webhook. By default, the current setting is kept.
-        # @param [] tls Certificate verification, false for disabled or true for enabled. By default, the current setting is kept.
-        # @param [String] auth_username Webhook HTTP user. Max length: 255 chars. By default, the current user is kept.
+        # @param [] enabled Enable or disable a webhook.
+        # @param [] tls Certificate verification, false for disabled or true for enabled.
+        # @param [String] auth_username Webhook HTTP user. Max length: 255 chars.
         # @param [String] auth_password Webhook HTTP password. Max length: 2048 chars. Omit to keep the current password; it is cleared when the URL changes or TLS verification is disabled.
         # @param [String] description Optional description for the webhook.
         #

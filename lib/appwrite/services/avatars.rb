@@ -346,21 +346,17 @@ module Appwrite
             )
         end
 
-        # Update the profile photo of the currently authenticated user, or of the
-        # user passed as `userId`. Setting another user&#039;s photo needs the
-        # `users.write` scope, so only API keys and Console admins can pass `userId`.
-        # The uploaded image takes priority over every other photo source, including
-        # OAuth2 identity photos, Gravatar, and Libravatar. Updating an already
-        # customized photo replaces it. The image must be at most 5MB and is sent in
-        # a single request.
+        # Update the profile photo of the currently authenticated user. The uploaded
+        # image takes priority over every other photo source, including OAuth2
+        # identity photos, Gravatar, and Libravatar. Updating an already customized
+        # photo replaces it. The image must be at most 5MB and is sent in a single
+        # request.
         #
         # @param [file] file Binary image file of at most 5MB. Allowed file types are png, jpg, jpeg, and webp.
-        # @param [String] user_id User ID whose photo to change. Needs the `users.write` scope. Defaults to the currently authenticated user.
         #
         # @return [Account]
         def update_photo(
             file:,
-            user_id: nil,
             on_progress: nil
         )
             if file.nil?
@@ -371,7 +367,6 @@ module Appwrite
 
             api_params = {
                 file: file,
-                userId: user_id,
             }
 
             api_headers = {
@@ -395,24 +390,18 @@ module Appwrite
             )
         end
 
-        # Delete the profile photo of the currently authenticated user, or of the
-        # user passed as `userId`, and store the built-in static placeholder in its
-        # place. The placeholder is the user&#039;s photo from then on, so it takes
-        # priority over every other photo source — OAuth2 identity photos,
-        # Gravatar, Libravatar, and initials — until a new photo is uploaded with
-        # avatars.updatePhoto.
+        # Delete the profile photo of the currently authenticated user and store the
+        # built-in static placeholder in its place. The placeholder is the user&#039;s
+        # photo from then on, so it takes priority over every other photo source —
+        # OAuth2 identity photos, Gravatar, Libravatar, and initials — until a new
+        # photo is uploaded with avatars.updatePhoto.
         #
-        # @param [String] user_id User ID whose photo to change. Needs the `users.write` scope. Defaults to the currently authenticated user.
         #
         # @return []
-        def delete_photo(
-            user_id: nil
-        )
+        def delete_photo()
             api_path = '/avatars/photo'
 
-            api_params = {
-                userId: user_id,
-            }
+            api_params = {}
 
             api_headers = {
                 "X-Appwrite-Project": @client.get_config('project'),
@@ -564,133 +553,6 @@ module Appwrite
 
             @client.call(
                 method: 'GET',
-                path: api_path,
-                headers: api_headers,
-                params: api_params,
-            )
-        end
-
-        # Returns the photo of a team: the uploaded photo (see
-        # avatars.updateTeamPhoto), else the initials of the team name, else a
-        # built-in static placeholder.
-        #
-        # @param [String] team_id Team ID.
-        # @param [Integer] width Output image width in pixels. Pass an integer between 0 and 2000. Defaults to 256.
-        # @param [Integer] height Output image height in pixels. Pass an integer between 0 and 2000. Defaults to 256.
-        # @param [Integer] quality Output image quality between 0 and 100. Defaults to 100.
-        # @param [String] output Output image format. Defaults to &#039;png&#039;.
-        #
-        # @return []
-        def get_team_photo(
-            team_id:,
-            width: nil,
-            height: nil,
-            quality: nil,
-            output: nil
-        )
-            if team_id.nil? || team_id == ''
-                raise Appwrite::Exception.new('Missing required parameter: "teamId"')
-            end
-
-            api_path = '/avatars/teams/{teamId}/photo'
-                .gsub('{teamId}', @client.encode_path(team_id))
-
-            api_params = {
-                width: width,
-                height: height,
-                quality: quality,
-                output: output,
-            }
-
-            api_headers = {
-                "X-Appwrite-Project": @client.get_config('project'),
-                "accept": 'image/*',
-            }
-
-            @client.call(
-                method: 'GET',
-                path: api_path,
-                headers: api_headers,
-                params: api_params,
-            )
-        end
-
-        # Update the photo of a team. Updating an already customized photo replaces
-        # it. The image must be at most 5MB and is sent in a single request.
-        #
-        # @param [String] team_id Team ID.
-        # @param [file] file Binary image file of at most 5MB. Allowed file types are png, jpg, jpeg, and webp.
-        #
-        # @return [Team]
-        def update_team_photo(
-            team_id:,
-            file:,
-            on_progress: nil
-        )
-            if team_id.nil? || team_id == ''
-                raise Appwrite::Exception.new('Missing required parameter: "teamId"')
-            end
-
-            if file.nil?
-                raise Appwrite::Exception.new('Missing required parameter: "file"')
-            end
-
-            api_path = '/avatars/teams/{teamId}/photo'
-                .gsub('{teamId}', @client.encode_path(team_id))
-
-            api_params = {
-                file: file,
-            }
-
-            api_headers = {
-                "X-Appwrite-Project": @client.get_config('project'),
-                "content-type": 'multipart/form-data',
-                "accept": 'application/json',
-            }
-
-            id_param_name = nil
-            param_name = 'file'
-
-            @client.chunked_upload(
-                path: api_path,
-                headers: api_headers,
-                params: api_params,
-                param_name: param_name,
-                id_param_name: id_param_name,
-                on_progress: on_progress,
-                method: 'PUT',
-                response_type: Models::Team
-            )
-        end
-
-        # Delete the photo of a team and store the built-in static placeholder in its
-        # place. The placeholder is the team&#039;s photo from then on, so it takes
-        # priority over the initials of the team name until a new photo is uploaded
-        # with avatars.updateTeamPhoto.
-        #
-        # @param [String] team_id Team ID.
-        #
-        # @return []
-        def delete_team_photo(
-            team_id:
-        )
-            if team_id.nil? || team_id == ''
-                raise Appwrite::Exception.new('Missing required parameter: "teamId"')
-            end
-
-            api_path = '/avatars/teams/{teamId}/photo'
-                .gsub('{teamId}', @client.encode_path(team_id))
-
-            api_params = {}
-
-            api_headers = {
-                "X-Appwrite-Project": @client.get_config('project'),
-                "content-type": 'application/json',
-                "accept": 'application/json',
-            }
-
-            @client.call(
-                method: 'DELETE',
                 path: api_path,
                 headers: api_headers,
                 params: api_params,

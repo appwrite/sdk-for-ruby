@@ -20,7 +20,6 @@ module Appwrite
             attr_reader :renew_at
             attr_reader :expire_at
             attr_reader :certificate_status
-            attr_reader :records
             attr_reader :protocol
 
             def initialize(
@@ -41,7 +40,6 @@ module Appwrite
                 renew_at:,
                 expire_at:,
                 certificate_status:,
-                records: nil,
                 protocol:
             )
                 @id = id
@@ -61,7 +59,6 @@ module Appwrite
                 @renew_at = renew_at
                 @expire_at = expire_at
                 @certificate_status = certificate_status
-                @records = records
                 @protocol = validate_protocol(protocol)
             end
 
@@ -85,7 +82,6 @@ module Appwrite
                     renew_at: map["renewAt"],
                     expire_at: map["expireAt"],
                     certificate_status: map["certificateStatus"],
-                    records: map["records"]&.map { |it| ProxyRuleRecord.from(map: it) },
                     protocol: map["protocol"]
                 )
             end
@@ -109,7 +105,6 @@ module Appwrite
                     "renewAt": @renew_at,
                     "expireAt": @expire_at,
                     "certificateStatus": @certificate_status,
-                    "records": @records&.map { |it| it.to_map },
                     "protocol": @protocol
                 }
             end
@@ -121,7 +116,6 @@ module Appwrite
                     Appwrite::Enums::ProxyRuleDeploymentResourceType::FUNCTION,
                     Appwrite::Enums::ProxyRuleDeploymentResourceType::SITE,
                     Appwrite::Enums::ProxyRuleDeploymentResourceType::DEDICATEDDATABASE,
-                    Appwrite::Enums::ProxyRuleDeploymentResourceType::SANDBOX,
                 ]
 
                 unless valid_deployment_resource_type.include?(deployment_resource_type)

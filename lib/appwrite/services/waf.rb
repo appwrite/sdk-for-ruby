@@ -178,14 +178,7 @@ module Appwrite
         # Create a challenge WAF rule. Use `difficulty` (1 easiest to 5 hardest) to
         # tune the client-side proof-of-work cost, and `ttl` to control how long, in
         # seconds, a visitor stays cleared after passing the challenge before being
-        # challenged again. Set `challengeType` to `password` and pass `password` (8
-        # to 256 characters) to ask visitors for a password instead. On a password
-        # challenge, `attempts` (1 to 100) sets how many wrong passwords one visitor
-        # (per IP) may try before waiting, and `attemptsInterval` (60 to 86400) sets
-        # the window, in seconds, those attempts are counted over. They default to 10
-        # attempts per 300 seconds. Password challenges apply to sites and functions
-        # only, not the API. Only a hash of the password is stored, and responses
-        # never include it. Conditions can match request attributes including `ip`
+        # challenged again. Conditions can match request attributes including `ip`
         # (plain IPs or CIDR blocks like `10.0.0.0/8`), `method`, `path`, `host`,
         # `country`, `continent`, `headers.&lt;name&gt;`, `query.&lt;key&gt;`, `queryKeys`,
         # `accept`, `acceptLanguage`, `cookie`, `userAgent`, `os`, `osVersion`,
@@ -202,11 +195,8 @@ module Appwrite
         # @param [Integer] priority Evaluation priority. Lower numbers run earlier.
         # @param [] enabled Set to false to create the rule in a disabled state.
         # @param [Array] conditions Array of condition strings generated using the WAF Condition builder. Maximum of 100 conditions are allowed, each 4096 characters long.
-        # @param [Integer] difficulty Challenge difficulty from 1 (easiest) to 5 (hardest). Higher values demand more client-side proof-of-work. Ignored for password challenges.
+        # @param [Integer] difficulty Challenge difficulty from 1 (easiest) to 5 (hardest). Higher values demand more client-side proof-of-work.
         # @param [Integer] ttl How long, in seconds, a visitor stays cleared after passing the challenge before being challenged again.
-        # @param [String] password Password visitors enter to pass the challenge, 8 to 256 characters. Required when `challengeType` is `password`, and only accepted then. Only a hash is stored.
-        # @param [Integer] attempts How many wrong passwords one visitor (per IP) may try before waiting, from 1 to 100. Only accepted for password challenges; defaults to 10.
-        # @param [Integer] attempts_interval The window, in seconds, those attempts are counted over, from 60 to 86400. Only accepted for password challenges; defaults to 300.
         # @param [Hash] schedule When the rule is active: mode, days, interval, anchor, startTime and endTime (HH:MM), and an optional IANA timezone (UTC by default). Leave out for always on; on update, leave out to keep the current schedule and pass an empty object to remove it.
         #
         # @return [WafRuleChallenge]
@@ -222,9 +212,6 @@ module Appwrite
             conditions: nil,
             difficulty: nil,
             ttl: nil,
-            password: nil,
-            attempts: nil,
-            attempts_interval: nil,
             schedule: nil
         )
             if rule_id.nil?
@@ -253,9 +240,6 @@ module Appwrite
                 conditions: conditions,
                 difficulty: difficulty,
                 ttl: ttl,
-                password: password,
-                attempts: attempts,
-                attemptsInterval: attempts_interval,
                 schedule: schedule,
             }
 
@@ -277,21 +261,12 @@ module Appwrite
         # Update a challenge WAF rule. Use `difficulty` (1 easiest to 5 hardest) to
         # tune the client-side proof-of-work cost, and `ttl` to control how long, in
         # seconds, a visitor stays cleared after passing the challenge before being
-        # challenged again. Set `challengeType` to `password` and pass `password` (8
-        # to 256 characters) to ask visitors for a password instead. On a password
-        # challenge, leave `password` out to keep the current one or send a new one
-        # to replace it. `attempts` (1 to 100) sets how many wrong passwords one
-        # visitor (per IP) may try before waiting, and `attemptsInterval` (60 to
-        # 86400) sets the window, in seconds, those attempts are counted over. Leave
-        # them out to keep the current values; a rule switched to `password` without
-        # them gets 10 attempts per 300 seconds. Password challenges apply to sites
-        # and functions only, not the API. Only a hash of the password is stored, and
-        # responses never include it. Conditions can match request attributes
-        # including `ip` (plain IPs or CIDR blocks like `10.0.0.0/8`), `method`,
-        # `path`, `host`, `country`, `continent`, `headers.&lt;name&gt;`, `query.&lt;key&gt;`,
-        # `queryKeys`, `accept`, `acceptLanguage`, `cookie`, `userAgent`, `os`,
-        # `osVersion`, `browser`, and `browserVersion`. Conditions on `city` and
-        # `state` require the premium Geo DB addon.
+        # challenged again. Conditions can match request attributes including `ip`
+        # (plain IPs or CIDR blocks like `10.0.0.0/8`), `method`, `path`, `host`,
+        # `country`, `continent`, `headers.&lt;name&gt;`, `query.&lt;key&gt;`, `queryKeys`,
+        # `accept`, `acceptLanguage`, `cookie`, `userAgent`, `os`, `osVersion`,
+        # `browser`, and `browserVersion`. Conditions on `city` and `state` require
+        # the premium Geo DB addon.
         #
         #
         # @param [String] rule_id Rule ID.
@@ -303,11 +278,8 @@ module Appwrite
         # @param [Integer] priority Evaluation priority. Lower numbers run earlier.
         # @param [] enabled Set to false to disable the rule.
         # @param [Array] conditions Array of condition strings generated using the WAF Condition builder. Maximum of 100 conditions are allowed, each 4096 characters long.
-        # @param [Integer] difficulty Challenge difficulty from 1 (easiest) to 5 (hardest). Higher values demand more client-side proof-of-work. Ignored for password challenges.
+        # @param [Integer] difficulty Challenge difficulty from 1 (easiest) to 5 (hardest). Higher values demand more client-side proof-of-work.
         # @param [Integer] ttl How long, in seconds, a visitor stays cleared after passing the challenge before being challenged again.
-        # @param [String] password Password visitors enter to pass the challenge, 8 to 256 characters. Only accepted for password challenges. Leave out to keep the current password; required when switching to `password`. Only a hash is stored.
-        # @param [Integer] attempts How many wrong passwords one visitor (per IP) may try before waiting, from 1 to 100. Only accepted for password challenges. Leave out to keep the current value; switching to `password` without it uses 10.
-        # @param [Integer] attempts_interval The window, in seconds, those attempts are counted over, from 60 to 86400. Only accepted for password challenges. Leave out to keep the current value; switching to `password` without it uses 300.
         # @param [Hash] schedule When the rule is active: mode, days, interval, anchor, startTime and endTime (HH:MM), and an optional IANA timezone (UTC by default). Leave out for always on; on update, leave out to keep the current schedule and pass an empty object to remove it.
         #
         # @return [WafRuleChallenge]
@@ -323,9 +295,6 @@ module Appwrite
             conditions: nil,
             difficulty: nil,
             ttl: nil,
-            password: nil,
-            attempts: nil,
-            attempts_interval: nil,
             schedule: nil
         )
             if rule_id.nil? || rule_id == ''
@@ -346,9 +315,6 @@ module Appwrite
                 conditions: conditions,
                 difficulty: difficulty,
                 ttl: ttl,
-                password: password,
-                attempts: attempts,
-                attemptsInterval: attempts_interval,
                 schedule: schedule,
             }
 

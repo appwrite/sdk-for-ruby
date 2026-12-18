@@ -398,11 +398,11 @@ module Appwrite
             end
 
             def page(page, per_page = 25)
-                unless page.is_a?(Integer) && page >= 1
-                    raise ArgumentError, "Page must be an integer >= 1, got #{page}"
+                if page < 1
+                    raise ArgumentError, "Page must be >= 1, got #{page}"
                 end
-                unless per_page.is_a?(Integer) && per_page >= 1
-                    raise ArgumentError, "Per page must be an integer >= 1, got #{per_page}"
+                if per_page < 1
+                    raise ArgumentError, "Per page must be >= 1, got #{per_page}"
                 end
 
                 return [

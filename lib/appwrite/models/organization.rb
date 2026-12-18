@@ -13,7 +13,6 @@ module Appwrite
             attr_reader :budget_alerts
             attr_reader :budget_notify
             attr_reader :budget_critical
-            attr_reader :review_credits_overage
             attr_reader :billing_plan
             attr_reader :billing_plan_id
             attr_reader :billing_plan_details
@@ -40,7 +39,6 @@ module Appwrite
             attr_reader :billing_plan_downgrade
             attr_reader :billing_tax_id
             attr_reader :marked_for_deletion
-            attr_reader :sso_required
             attr_reader :platform
             attr_reader :projects
 
@@ -55,7 +53,6 @@ module Appwrite
                 budget_alerts:,
                 budget_notify:,
                 budget_critical:,
-                review_credits_overage:,
                 billing_plan:,
                 billing_plan_id:,
                 billing_plan_details:,
@@ -82,7 +79,6 @@ module Appwrite
                 billing_plan_downgrade: nil,
                 billing_tax_id: nil,
                 marked_for_deletion:,
-                sso_required:,
                 platform:,
                 projects:
             )
@@ -96,7 +92,6 @@ module Appwrite
                 @budget_alerts = budget_alerts
                 @budget_notify = budget_notify
                 @budget_critical = budget_critical
-                @review_credits_overage = review_credits_overage
                 @billing_plan = billing_plan
                 @billing_plan_id = billing_plan_id
                 @billing_plan_details = billing_plan_details
@@ -123,13 +118,12 @@ module Appwrite
                 @billing_plan_downgrade = billing_plan_downgrade
                 @billing_tax_id = billing_tax_id
                 @marked_for_deletion = marked_for_deletion
-                @sso_required = sso_required
                 @platform = platform
                 @projects = projects
             end
 
             def self.from(map:)
-                map = { "$id" => "", "$createdAt" => "", "$updatedAt" => "", "name" => "", "total" => 0, "budgetAlerts" => [75], "budgetNotify" => ["owner", "billing"], "budgetCritical" => [], "reviewCreditsOverage" => true, "billingPlan" => "tier-0", "billingPlanId" => "tier-0", "billingEmail" => "", "status" => "draft", "markedForDeletion" => false, "ssoRequired" => false, "platform" => "appwrite", "projects" => [] }.merge(map)
+                map = { "$id" => "", "$createdAt" => "", "$updatedAt" => "", "name" => "", "total" => 0, "budgetAlerts" => [75], "budgetNotify" => ["owner", "billing"], "budgetCritical" => [], "billingPlan" => "tier-0", "billingPlanId" => "tier-0", "billingEmail" => "", "status" => "draft", "markedForDeletion" => false, "platform" => "appwrite", "projects" => [] }.merge(map)
                 Organization.new(
                     id: map["$id"],
                     created_at: map["$createdAt"],
@@ -141,7 +135,6 @@ module Appwrite
                     budget_alerts: map["budgetAlerts"],
                     budget_notify: map["budgetNotify"],
                     budget_critical: map["budgetCritical"],
-                    review_credits_overage: map["reviewCreditsOverage"],
                     billing_plan: map["billingPlan"],
                     billing_plan_id: map["billingPlanId"],
                     billing_plan_details: BillingPlan.from(map: map["billingPlanDetails"]),
@@ -168,7 +161,6 @@ module Appwrite
                     billing_plan_downgrade: map["billingPlanDowngrade"],
                     billing_tax_id: map["billingTaxId"],
                     marked_for_deletion: map["markedForDeletion"],
-                    sso_required: map["ssoRequired"],
                     platform: map["platform"],
                     projects: map["projects"]
                 )
@@ -186,7 +178,6 @@ module Appwrite
                     "budgetAlerts": @budget_alerts,
                     "budgetNotify": @budget_notify,
                     "budgetCritical": @budget_critical,
-                    "reviewCreditsOverage": @review_credits_overage,
                     "billingPlan": @billing_plan,
                     "billingPlanId": @billing_plan_id,
                     "billingPlanDetails": @billing_plan_details.to_map,
@@ -213,7 +204,6 @@ module Appwrite
                     "billingPlanDowngrade": @billing_plan_downgrade,
                     "billingTaxId": @billing_tax_id,
                     "markedForDeletion": @marked_for_deletion,
-                    "ssoRequired": @sso_required,
                     "platform": @platform,
                     "projects": @projects
                 }

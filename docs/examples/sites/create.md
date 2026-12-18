@@ -36,9 +36,6 @@ result = sites.create(
     runtime_specification: 's-1vcpu-512mb', # optional
     deployment_retention: 0, # optional
     scopes: [ProjectKeyScopes::PROJECT_READ], # optional
-    description: '<DESCRIPTION>', # optional
-    provider_comments: false, # optional
-    provider_deployments: false, # optional
-    provider_statuses: false # optional
+    description: '<DESCRIPTION>' # optional
 )
 ```

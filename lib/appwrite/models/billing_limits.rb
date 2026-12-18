@@ -9,7 +9,6 @@ module Appwrite
             attr_reader :executions
             attr_reader :gb_hours
             attr_reader :image_transformations
-            attr_reader :review_credits
             attr_reader :auth_phone
             attr_reader :budget_limit
 
@@ -20,7 +19,6 @@ module Appwrite
                 executions: 0,
                 gb_hours: 0,
                 image_transformations: 0,
-                review_credits: 0,
                 auth_phone: 0,
                 budget_limit: 0
             )
@@ -30,7 +28,6 @@ module Appwrite
                 @executions = executions
                 @gb_hours = gb_hours
                 @image_transformations = image_transformations
-                @review_credits = review_credits
                 @auth_phone = auth_phone
                 @budget_limit = budget_limit
             end
@@ -43,7 +40,6 @@ module Appwrite
                     executions: map["executions"],
                     gb_hours: map["GBHours"],
                     image_transformations: map["imageTransformations"],
-                    review_credits: map["reviewCredits"],
                     auth_phone: map["authPhone"],
                     budget_limit: map["budgetLimit"]
                 )
@@ -57,7 +53,6 @@ module Appwrite
                     "executions": @executions,
                     "GBHours": @gb_hours,
                     "imageTransformations": @image_transformations,
-                    "reviewCredits": @review_credits,
                     "authPhone": @auth_phone,
                     "budgetLimit": @budget_limit
                 }

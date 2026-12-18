@@ -13,7 +13,6 @@ module Appwrite
             attr_reader :storage
             attr_reader :image_transformations
             attr_reader :screenshots_generated
-            attr_reader :review_credits
             attr_reader :members
             attr_reader :webhooks
             attr_reader :waf_rules
@@ -42,22 +41,12 @@ module Appwrite
             attr_reader :topics
             attr_reader :auth_phone
             attr_reader :domains
-            attr_reader :analytics_properties
             attr_reader :activity_logs
             attr_reader :usage_logs
             attr_reader :usage_logs_intervals
             attr_reader :usage_aggregate_only_metrics
             attr_reader :project_inactivity_days
             attr_reader :alert_limit
-            attr_reader :monitors
-            attr_reader :probes
-            attr_reader :monitors_allow_probes
-            attr_reader :alert_interval
-            attr_reader :probe_interval
-            attr_reader :escalations
-            attr_reader :escalation_steps
-            attr_reader :escalation_repeat
-            attr_reader :alert_retention
             attr_reader :usage
             attr_reader :addons
             attr_reader :budget_cap_enabled
@@ -74,7 +63,6 @@ module Appwrite
             attr_reader :supports_organization_roles
             attr_reader :supports_credits
             attr_reader :supports_dedicated_databases
-            attr_reader :supports_ai
             attr_reader :supports_disposable_email_validation
             attr_reader :supports_canonical_email_validation
             attr_reader :supports_free_email_validation
@@ -106,7 +94,6 @@ module Appwrite
                 storage:,
                 image_transformations:,
                 screenshots_generated:,
-                review_credits:,
                 members: 0,
                 webhooks:,
                 waf_rules:,
@@ -135,22 +122,12 @@ module Appwrite
                 topics:,
                 auth_phone:,
                 domains:,
-                analytics_properties:,
                 activity_logs: 1,
                 usage_logs:,
                 usage_logs_intervals: ["15m", "1h", "1d"],
                 usage_aggregate_only_metrics: [],
                 project_inactivity_days:,
                 alert_limit:,
-                monitors:,
-                probes:,
-                monitors_allow_probes:,
-                alert_interval:,
-                probe_interval:,
-                escalations:,
-                escalation_steps:,
-                escalation_repeat: nil,
-                alert_retention:,
                 usage: nil,
                 addons:,
                 budget_cap_enabled:,
@@ -167,7 +144,6 @@ module Appwrite
                 supports_organization_roles:,
                 supports_credits:,
                 supports_dedicated_databases:,
-                supports_ai:,
                 supports_disposable_email_validation:,
                 supports_canonical_email_validation:,
                 supports_free_email_validation:,
@@ -198,7 +174,6 @@ module Appwrite
                 @storage = storage
                 @image_transformations = image_transformations
                 @screenshots_generated = screenshots_generated
-                @review_credits = review_credits
                 @members = members
                 @webhooks = webhooks
                 @waf_rules = waf_rules
@@ -227,22 +202,12 @@ module Appwrite
                 @topics = topics
                 @auth_phone = auth_phone
                 @domains = domains
-                @analytics_properties = analytics_properties
                 @activity_logs = activity_logs
                 @usage_logs = usage_logs
                 @usage_logs_intervals = usage_logs_intervals
                 @usage_aggregate_only_metrics = usage_aggregate_only_metrics
                 @project_inactivity_days = project_inactivity_days
                 @alert_limit = alert_limit
-                @monitors = monitors
-                @probes = probes
-                @monitors_allow_probes = monitors_allow_probes
-                @alert_interval = alert_interval
-                @probe_interval = probe_interval
-                @escalations = escalations
-                @escalation_steps = escalation_steps
-                @escalation_repeat = escalation_repeat
-                @alert_retention = alert_retention
                 @usage = usage
                 @addons = addons
                 @budget_cap_enabled = budget_cap_enabled
@@ -259,7 +224,6 @@ module Appwrite
                 @supports_organization_roles = supports_organization_roles
                 @supports_credits = supports_credits
                 @supports_dedicated_databases = supports_dedicated_databases
-                @supports_ai = supports_ai
                 @supports_disposable_email_validation = supports_disposable_email_validation
                 @supports_canonical_email_validation = supports_canonical_email_validation
                 @supports_free_email_validation = supports_free_email_validation
@@ -282,7 +246,7 @@ module Appwrite
             end
 
             def self.from(map:)
-                map = { "$id" => "", "name" => "", "desc" => "", "order" => 0, "price" => 0, "trial" => 0, "bandwidth" => 0, "storage" => 0, "imageTransformations" => 0, "screenshotsGenerated" => 0, "reviewCredits" => 0, "webhooks" => 0, "wafRules" => 0, "environments" => 0, "projects" => 0, "platforms" => 0, "users" => 0, "teams" => 0, "databases" => 0, "databasesReads" => 0, "databasesWrites" => 0, "databasesBatchSize" => 0, "buckets" => 0, "fileSize" => 0, "functions" => 0, "sites" => 0, "executions" => 0, "executionsRetentionCount" => 1000, "GBHours" => 0, "realtime" => 0, "realtimeMessages" => 0, "messages" => 0, "topics" => 0, "authPhone" => 0, "domains" => 0, "analyticsProperties" => 0, "usageLogs" => 0, "projectInactivityDays" => 0, "alertLimit" => 80, "monitors" => 0, "probes" => 0, "monitorsAllowProbes" => true, "alertInterval" => 0, "probeInterval" => 0, "escalations" => 0, "escalationSteps" => 0, "alertRetention" => 0, "budgetCapEnabled" => false, "customSmtp" => false, "emailBranding" => false, "requiresPaymentMethod" => true, "requiresBillingAddress" => false, "isAvailable" => true, "selfService" => true, "premiumSupport" => true, "budgeting" => true, "supportsMockNumbers" => true, "supportsOrganizationRoles" => true, "supportsCredits" => false, "supportsDedicatedDatabases" => false, "supportsAI" => false, "supportsDisposableEmailValidation" => false, "supportsCanonicalEmailValidation" => false, "supportsFreeEmailValidation" => false, "supportsCorporateEmailValidation" => false, "supportsProjectSpecificRoles" => false, "usagePerProject" => true, "deploymentSize" => 0, "buildSize" => 0, "functionsIntervalMinimum" => 0, "functionsAllowCron" => true, "databasesAllowEncrypt" => false, "databaseComputeCredit" => 0 }.merge(map)
+                map = { "$id" => "", "name" => "", "desc" => "", "order" => 0, "price" => 0, "trial" => 0, "bandwidth" => 0, "storage" => 0, "imageTransformations" => 0, "screenshotsGenerated" => 0, "webhooks" => 0, "wafRules" => 0, "environments" => 0, "projects" => 0, "platforms" => 0, "users" => 0, "teams" => 0, "databases" => 0, "databasesReads" => 0, "databasesWrites" => 0, "databasesBatchSize" => 0, "buckets" => 0, "fileSize" => 0, "functions" => 0, "sites" => 0, "executions" => 0, "executionsRetentionCount" => 1000, "GBHours" => 0, "realtime" => 0, "realtimeMessages" => 0, "messages" => 0, "topics" => 0, "authPhone" => 0, "domains" => 0, "usageLogs" => 0, "projectInactivityDays" => 0, "alertLimit" => 80, "budgetCapEnabled" => false, "customSmtp" => false, "emailBranding" => false, "requiresPaymentMethod" => true, "requiresBillingAddress" => false, "isAvailable" => true, "selfService" => true, "premiumSupport" => true, "budgeting" => true, "supportsMockNumbers" => true, "supportsOrganizationRoles" => true, "supportsCredits" => false, "supportsDedicatedDatabases" => false, "supportsDisposableEmailValidation" => false, "supportsCanonicalEmailValidation" => false, "supportsFreeEmailValidation" => false, "supportsCorporateEmailValidation" => false, "supportsProjectSpecificRoles" => false, "usagePerProject" => true, "deploymentSize" => 0, "buildSize" => 0, "functionsIntervalMinimum" => 0, "functionsAllowCron" => true, "databasesAllowEncrypt" => false, "databaseComputeCredit" => 0 }.merge(map)
                 BillingPlan.new(
                     id: map["$id"],
                     name: map["name"],
@@ -294,7 +258,6 @@ module Appwrite
                     storage: map["storage"],
                     image_transformations: map["imageTransformations"],
                     screenshots_generated: map["screenshotsGenerated"],
-                    review_credits: map["reviewCredits"],
                     members: map["members"],
                     webhooks: map["webhooks"],
                     waf_rules: map["wafRules"],
@@ -323,22 +286,12 @@ module Appwrite
                     topics: map["topics"],
                     auth_phone: map["authPhone"],
                     domains: map["domains"],
-                    analytics_properties: map["analyticsProperties"],
                     activity_logs: map["activityLogs"],
                     usage_logs: map["usageLogs"],
                     usage_logs_intervals: map["usageLogsIntervals"],
                     usage_aggregate_only_metrics: map["usageAggregateOnlyMetrics"],
                     project_inactivity_days: map["projectInactivityDays"],
                     alert_limit: map["alertLimit"],
-                    monitors: map["monitors"],
-                    probes: map["probes"],
-                    monitors_allow_probes: map["monitorsAllowProbes"],
-                    alert_interval: map["alertInterval"],
-                    probe_interval: map["probeInterval"],
-                    escalations: map["escalations"],
-                    escalation_steps: map["escalationSteps"],
-                    escalation_repeat: map["escalationRepeat"],
-                    alert_retention: map["alertRetention"],
                     usage: map["usage"].nil? ? nil : UsageBillingPlan.from(map: map["usage"]),
                     addons: BillingPlanAddon.from(map: map["addons"]),
                     budget_cap_enabled: map["budgetCapEnabled"],
@@ -355,7 +308,6 @@ module Appwrite
                     supports_organization_roles: map["supportsOrganizationRoles"],
                     supports_credits: map["supportsCredits"],
                     supports_dedicated_databases: map["supportsDedicatedDatabases"],
-                    supports_ai: map["supportsAI"],
                     supports_disposable_email_validation: map["supportsDisposableEmailValidation"],
                     supports_canonical_email_validation: map["supportsCanonicalEmailValidation"],
                     supports_free_email_validation: map["supportsFreeEmailValidation"],
@@ -390,7 +342,6 @@ module Appwrite
                     "storage": @storage,
                     "imageTransformations": @image_transformations,
                     "screenshotsGenerated": @screenshots_generated,
-                    "reviewCredits": @review_credits,
                     "members": @members,
                     "webhooks": @webhooks,
                     "wafRules": @waf_rules,
@@ -419,22 +370,12 @@ module Appwrite
                     "topics": @topics,
                     "authPhone": @auth_phone,
                     "domains": @domains,
-                    "analyticsProperties": @analytics_properties,
                     "activityLogs": @activity_logs,
                     "usageLogs": @usage_logs,
                     "usageLogsIntervals": @usage_logs_intervals,
                     "usageAggregateOnlyMetrics": @usage_aggregate_only_metrics,
                     "projectInactivityDays": @project_inactivity_days,
                     "alertLimit": @alert_limit,
-                    "monitors": @monitors,
-                    "probes": @probes,
-                    "monitorsAllowProbes": @monitors_allow_probes,
-                    "alertInterval": @alert_interval,
-                    "probeInterval": @probe_interval,
-                    "escalations": @escalations,
-                    "escalationSteps": @escalation_steps,
-                    "escalationRepeat": @escalation_repeat,
-                    "alertRetention": @alert_retention,
                     "usage": @usage&.to_map,
                     "addons": @addons.to_map,
                     "budgetCapEnabled": @budget_cap_enabled,
@@ -451,7 +392,6 @@ module Appwrite
                     "supportsOrganizationRoles": @supports_organization_roles,
                     "supportsCredits": @supports_credits,
                     "supportsDedicatedDatabases": @supports_dedicated_databases,
-                    "supportsAI": @supports_ai,
                     "supportsDisposableEmailValidation": @supports_disposable_email_validation,
                     "supportsCanonicalEmailValidation": @supports_canonical_email_validation,
                     "supportsFreeEmailValidation": @supports_free_email_validation,

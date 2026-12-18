@@ -544,14 +544,6 @@ module Appwrite
         # expired, is checked the same way, and its certificate renewed in the
         # background.
         #
-        # A domain may also be assigned to a project with a TXT record at
-        # `_appwrite.&lt;domain&gt;` holding the project ID. The record is optional until
-        # another project tries to add the domain: from then on, an unverified rule
-        # verifies only once the record holds this project&#039;s ID, as listed in the
-        # rule&#039;s records. A domain assigned to another project never verifies here,
-        # and publishing the record lets this project claim a domain another one
-        # holds.
-        #
         # @param [String] rule_id Rule ID.
         #
         # @return [ProxyRule]

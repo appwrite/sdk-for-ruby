@@ -14,8 +14,8 @@ module Appwrite
                 'x-sdk-name' => 'Ruby',
                 'x-sdk-platform' => 'server',
                 'x-sdk-language' => 'ruby',
-                'x-sdk-version' => '32.0.0',
-                'X-Appwrite-Response-Format' => '2.8.1'
+                'x-sdk-version' => '31.1.0',
+                'X-Appwrite-Response-Format' => '2.7.2'
             }
             @endpoint = 'https://cloud.appwrite.io/v1'
             @config = {}
@@ -140,20 +140,6 @@ module Appwrite
         def set_forwarded_user_agent(value)
             add_header('x-forwarded-user-agent', value)
             @config['forwardeduseragent'] = value
-
-            self
-        end
-
-        # Set ForwardedIP
-        #
-        # The IP address of the client that made the request
-        #
-        # @param [String] value The value to set for the ForwardedIP header
-        #
-        # @return [self]
-        def set_forwarded_ip(value)
-            add_header('x-forwarded-ip', value)
-            @config['forwardedip'] = value
 
             self
         end
@@ -300,70 +286,6 @@ module Appwrite
             uri = URI.parse(@endpoint + path + ((method == "GET" && params.length) ? separator + encode(params) : ''))
 
             fetch(method, uri, headers, params, response_type)
-        end
-
-        # Send the HTTP request to an endpoint that answers with server-sent events,
-        # and yield each event as it arrives. Leaving the block closes the connection.
-        # An enumerator sends the request each time it is read.
-        #
-        # @param [String] method The HTTP method for the request
-        # @param [String] path The path for the request
-        # @param [Hash] headers The headers to send with the request
-        # @param [Hash] params The parameters to send with the request
-        #
-        # @yield [StreamEvent] Each event of the response
-        #
-        # @return [Enumerator] The events, when no block is given
-        def stream(
-            method:,
-            path: '',
-            headers: {},
-            params: {}
-        )
-            unless block_given?
-                return to_enum(:stream, method: method, path: path, headers: headers, params: params)
-            end
-
-            params = params.transform_values { |value| Query._flatten(value) }
-
-            separator = path.include?('?') ? '&' : '?'
-            uri = URI.parse(@endpoint + path + ((method == "GET" && params.length) ? separator + encode(params) : ''))
-
-            http, payload, headers = prepare(method, uri, headers, params)
-            # Net::HTTP sends a GET again when its connection is lost, which would start the stream over.
-            http.max_retries = 0
-            request = Net::HTTPGenericRequest.new(method, true, true, uri.request_uri, headers)
-            yielding = false
-
-            begin
-                http.start do
-                    http.request(request, payload) do |response|
-                        # A quiet stream only carries a comment now and then, so no pause ends it.
-                        http.read_timeout = nil
-
-                        if response.is_a?(Net::HTTPRedirection)
-                            raise Appwrite::Exception.new("Redirect to #{response['location']} not followed", response.code, nil, response.body)
-                        end
-
-                        raise stream_error(response.body.to_s, response.code) if response.code.to_i >= 400
-
-                        read_events(response) do |event|
-                            yielding = true
-                            yield event
-                            yielding = false
-                        end
-                    end
-                end
-            rescue Appwrite::Exception
-                raise
-            rescue => error
-                # An error of the block is the caller's own, not a failed request.
-                raise if yielding
-
-                raise Appwrite::Exception.new(error.message)
-            end
-
-            nil
         end
 
         def chunked_upload(
@@ -556,7 +478,28 @@ module Appwrite
             params,
             response_type = nil
         )
-            http, payload, headers = prepare(method, uri, headers, params)
+            http = Net::HTTP.new(uri.host, uri.port)
+            http.use_ssl = uri.scheme == 'https'
+            http.verify_mode = OpenSSL::SSL::VERIFY_NONE if @self_signed
+            payload = ''
+
+            headers = @headers.merge(headers)
+
+            params.compact!
+
+            if method != "GET"
+                case headers[:'content-type']
+                when 'application/json'
+                    payload = params.to_json
+                when 'multipart/form-data'
+                    # A fixed boundary lets file content end its part and add fields.
+                    boundary = "----#{SecureRandom.hex(16)}"
+                    payload = encode_form_data(params, boundary) + "--#{boundary}--\r\n"
+                    headers[:'content-type'] = "multipart/form-data; boundary=#{boundary}"
+                else
+                    payload = encode(params)
+                end
+            end
 
             begin
                 response = http.send_request(method, uri.request_uri, payload, headers)
@@ -613,86 +556,6 @@ module Appwrite
             end
 
             return response
-        end
-
-        def prepare(method, uri, headers, params)
-            http = Net::HTTP.new(uri.host, uri.port)
-            http.use_ssl = uri.scheme == 'https'
-            http.verify_mode = OpenSSL::SSL::VERIFY_NONE if @self_signed
-            payload = ''
-
-            headers = @headers.merge(headers)
-
-            params.compact!
-
-            if method != "GET"
-                case headers[:'content-type']
-                when 'application/json'
-                    payload = params.to_json
-                when 'multipart/form-data'
-                    # A fixed boundary lets file content end its part and add fields.
-                    boundary = "----#{SecureRandom.hex(16)}"
-                    payload = encode_form_data(params, boundary) + "--#{boundary}--\r\n"
-                    headers[:'content-type'] = "multipart/form-data; boundary=#{boundary}"
-                else
-                    payload = encode(params)
-                end
-            end
-
-            [http, payload, headers]
-        end
-
-        def read_events(response)
-            buffer = String.new
-            name = ''
-            data = []
-
-            response.read_body do |chunk|
-                buffer << chunk
-
-                while (line = buffer.slice!(/\A[^\n]*\n/n))
-                    line = line.chomp.force_encoding(Encoding::UTF_8).scrub
-
-                    if line.empty?
-                        # A blank line ends the event; one without data is skipped.
-                        unless data.empty?
-                            text = data.join("\n")
-                            raise stream_error(text) if name == 'error'
-
-                            yield StreamEvent.new(name.empty? ? 'message' : name, stream_data(text))
-                        end
-                        name = ''
-                        data = []
-                        next
-                    end
-
-                    # A line that starts with a colon is a comment, sent to keep the connection open.
-                    next if line.start_with?(':')
-
-                    field, value = line.split(':', 2)
-                    value = (value || '').delete_prefix(' ')
-
-                    case field
-                    when 'event'
-                        name = value
-                    when 'data'
-                        data << value
-                    end
-                end
-            end
-        end
-
-        def stream_data(text)
-            JSON.parse(text)
-        rescue JSON::ParserError
-            text
-        end
-
-        def stream_error(text, status = nil)
-            data = stream_data(text)
-            return Appwrite::Exception.new(text, status || 0, nil, text) unless data.is_a?(Hash)
-
-            Appwrite::Exception.new(data['message'] || text, status || data['code'] || 0, data['type'], text)
         end
 
         def decode_text(response)

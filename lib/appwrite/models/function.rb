@@ -27,16 +27,12 @@ module Appwrite
             attr_reader :timeout
             attr_reader :entrypoint
             attr_reader :commands
-            attr_reader :framework
             attr_reader :version
             attr_reader :installation_id
             attr_reader :provider_repository_id
             attr_reader :provider_branch
             attr_reader :provider_root_directory
             attr_reader :provider_silent_mode
-            attr_reader :provider_comments
-            attr_reader :provider_deployments
-            attr_reader :provider_statuses
             attr_reader :provider_branches
             attr_reader :provider_paths
             attr_reader :build_specification
@@ -68,16 +64,12 @@ module Appwrite
                 timeout:,
                 entrypoint:,
                 commands:,
-                framework:,
                 version:,
                 installation_id:,
                 provider_repository_id:,
                 provider_branch:,
                 provider_root_directory:,
                 provider_silent_mode:,
-                provider_comments:,
-                provider_deployments:,
-                provider_statuses:,
                 provider_branches:,
                 provider_paths:,
                 build_specification:,
@@ -108,16 +100,12 @@ module Appwrite
                 @timeout = timeout
                 @entrypoint = entrypoint
                 @commands = commands
-                @framework = framework
                 @version = version
                 @installation_id = installation_id
                 @provider_repository_id = provider_repository_id
                 @provider_branch = provider_branch
                 @provider_root_directory = provider_root_directory
                 @provider_silent_mode = provider_silent_mode
-                @provider_comments = provider_comments
-                @provider_deployments = provider_deployments
-                @provider_statuses = provider_statuses
                 @provider_branches = provider_branches
                 @provider_paths = provider_paths
                 @build_specification = build_specification
@@ -126,7 +114,7 @@ module Appwrite
             end
 
             def self.from(map:)
-                map = { "$id" => "", "$createdAt" => "", "$updatedAt" => "", "execute" => [], "name" => "", "description" => "", "enabled" => true, "live" => true, "logging" => true, "runtime" => "", "deploymentRetention" => 0, "deploymentId" => "", "deploymentCreatedAt" => "", "latestDeploymentId" => "", "latestDeploymentCreatedAt" => "", "latestDeploymentStatus" => "", "scopes" => [], "vars" => [], "events" => [], "schedule" => "", "timeout" => 15, "entrypoint" => "", "commands" => "", "framework" => "", "version" => "v5", "installationId" => "", "providerRepositoryId" => "", "providerBranch" => "", "providerRootDirectory" => "", "providerSilentMode" => false, "providerComments" => true, "providerDeployments" => true, "providerStatuses" => true, "providerBranches" => [], "providerPaths" => [], "buildSpecification" => "s-1vcpu-512mb", "runtimeSpecification" => "s-1vcpu-512mb", "emailEnabled" => false }.merge(map)
+                map = { "$id" => "", "$createdAt" => "", "$updatedAt" => "", "execute" => [], "name" => "", "description" => "", "enabled" => true, "live" => true, "logging" => true, "runtime" => "", "deploymentRetention" => 0, "deploymentId" => "", "deploymentCreatedAt" => "", "latestDeploymentId" => "", "latestDeploymentCreatedAt" => "", "latestDeploymentStatus" => "", "scopes" => [], "vars" => [], "events" => [], "schedule" => "", "timeout" => 15, "entrypoint" => "", "commands" => "", "version" => "v5", "installationId" => "", "providerRepositoryId" => "", "providerBranch" => "", "providerRootDirectory" => "", "providerSilentMode" => false, "providerBranches" => [], "providerPaths" => [], "buildSpecification" => "s-1vcpu-512mb", "runtimeSpecification" => "s-1vcpu-512mb", "emailEnabled" => false }.merge(map)
                 Function.new(
                     id: map["$id"],
                     created_at: map["$createdAt"],
@@ -152,16 +140,12 @@ module Appwrite
                     timeout: map["timeout"],
                     entrypoint: map["entrypoint"],
                     commands: map["commands"],
-                    framework: map["framework"],
                     version: map["version"],
                     installation_id: map["installationId"],
                     provider_repository_id: map["providerRepositoryId"],
                     provider_branch: map["providerBranch"],
                     provider_root_directory: map["providerRootDirectory"],
                     provider_silent_mode: map["providerSilentMode"],
-                    provider_comments: map["providerComments"],
-                    provider_deployments: map["providerDeployments"],
-                    provider_statuses: map["providerStatuses"],
                     provider_branches: map["providerBranches"],
                     provider_paths: map["providerPaths"],
                     build_specification: map["buildSpecification"],
@@ -196,16 +180,12 @@ module Appwrite
                     "timeout": @timeout,
                     "entrypoint": @entrypoint,
                     "commands": @commands,
-                    "framework": @framework,
                     "version": @version,
                     "installationId": @installation_id,
                     "providerRepositoryId": @provider_repository_id,
                     "providerBranch": @provider_branch,
                     "providerRootDirectory": @provider_root_directory,
                     "providerSilentMode": @provider_silent_mode,
-                    "providerComments": @provider_comments,
-                    "providerDeployments": @provider_deployments,
-                    "providerStatuses": @provider_statuses,
                     "providerBranches": @provider_branches,
                     "providerPaths": @provider_paths,
                     "buildSpecification": @build_specification,

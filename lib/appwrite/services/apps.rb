@@ -906,42 +906,5 @@ module Appwrite
                 params: api_params,
             )
         end
-
-        # Get the installation and authorized-user history of an application you
-        # manage. Totals are the latest counts; each period carries the count at its
-        # end, and a period with no new sample repeats the one before it.
-        #
-        # @param [String] app_id Application unique ID.
-        # @param [UsageRange] range Date range.
-        #
-        # @return [UsageApp]
-        def get_usage(
-            app_id:,
-            range: nil
-        )
-            if app_id.nil? || app_id == ''
-                raise Appwrite::Exception.new('Missing required parameter: "appId"')
-            end
-
-            api_path = '/apps/{appId}/usage'
-                .gsub('{appId}', @client.encode_path(app_id))
-
-            api_params = {
-                range: range,
-            }
-
-            api_headers = {
-                "X-Appwrite-Project": @client.get_config('project'),
-                "accept": 'application/json',
-            }
-
-            @client.call(
-                method: 'GET',
-                path: api_path,
-                headers: api_headers,
-                params: api_params,
-                response_type: Models::UsageApp
-            )
-        end
     end
 end

@@ -32,9 +32,6 @@ module Appwrite
             attr_reader :provider_branch
             attr_reader :provider_root_directory
             attr_reader :provider_silent_mode
-            attr_reader :provider_comments
-            attr_reader :provider_deployments
-            attr_reader :provider_statuses
             attr_reader :provider_branches
             attr_reader :provider_paths
             attr_reader :build_specification
@@ -75,9 +72,6 @@ module Appwrite
                 provider_branch:,
                 provider_root_directory:,
                 provider_silent_mode:,
-                provider_comments:,
-                provider_deployments:,
-                provider_statuses:,
                 provider_branches:,
                 provider_paths:,
                 build_specification:,
@@ -117,9 +111,6 @@ module Appwrite
                 @provider_branch = provider_branch
                 @provider_root_directory = provider_root_directory
                 @provider_silent_mode = provider_silent_mode
-                @provider_comments = provider_comments
-                @provider_deployments = provider_deployments
-                @provider_statuses = provider_statuses
                 @provider_branches = provider_branches
                 @provider_paths = provider_paths
                 @build_specification = build_specification
@@ -132,7 +123,7 @@ module Appwrite
             end
 
             def self.from(map:)
-                map = { "$id" => "", "$createdAt" => "", "$updatedAt" => "", "name" => "", "description" => "", "enabled" => true, "live" => true, "logging" => true, "framework" => "", "deploymentRetention" => 0, "deploymentId" => "", "deploymentCreatedAt" => "", "deploymentScreenshotLight" => "", "deploymentScreenshotDark" => "", "latestDeploymentId" => "", "latestDeploymentCreatedAt" => "", "latestDeploymentStatus" => "", "scopes" => [], "vars" => [], "timeout" => 15, "installCommand" => "", "buildCommand" => "", "startCommand" => "", "outputDirectory" => "", "installationId" => "", "providerRepositoryId" => "", "providerBranch" => "", "providerRootDirectory" => "", "providerSilentMode" => false, "providerComments" => true, "providerDeployments" => true, "providerStatuses" => true, "providerBranches" => [], "providerPaths" => [], "buildSpecification" => "s-1vcpu-512mb", "runtimeSpecification" => "s-1vcpu-512mb", "buildRuntime" => "", "analyticsEnabled" => false, "analyticsPropertyId" => "" }.merge(map)
+                map = { "$id" => "", "$createdAt" => "", "$updatedAt" => "", "name" => "", "description" => "", "enabled" => true, "live" => true, "logging" => true, "framework" => "", "deploymentRetention" => 0, "deploymentId" => "", "deploymentCreatedAt" => "", "deploymentScreenshotLight" => "", "deploymentScreenshotDark" => "", "latestDeploymentId" => "", "latestDeploymentCreatedAt" => "", "latestDeploymentStatus" => "", "scopes" => [], "vars" => [], "timeout" => 15, "installCommand" => "", "buildCommand" => "", "startCommand" => "", "outputDirectory" => "", "installationId" => "", "providerRepositoryId" => "", "providerBranch" => "", "providerRootDirectory" => "", "providerSilentMode" => false, "providerBranches" => [], "providerPaths" => [], "buildSpecification" => "s-1vcpu-512mb", "runtimeSpecification" => "s-1vcpu-512mb", "buildRuntime" => "", "analyticsEnabled" => false, "analyticsPropertyId" => "" }.merge(map)
                 Site.new(
                     id: map["$id"],
                     created_at: map["$createdAt"],
@@ -163,9 +154,6 @@ module Appwrite
                     provider_branch: map["providerBranch"],
                     provider_root_directory: map["providerRootDirectory"],
                     provider_silent_mode: map["providerSilentMode"],
-                    provider_comments: map["providerComments"],
-                    provider_deployments: map["providerDeployments"],
-                    provider_statuses: map["providerStatuses"],
                     provider_branches: map["providerBranches"],
                     provider_paths: map["providerPaths"],
                     build_specification: map["buildSpecification"],
@@ -209,9 +197,6 @@ module Appwrite
                     "providerBranch": @provider_branch,
                     "providerRootDirectory": @provider_root_directory,
                     "providerSilentMode": @provider_silent_mode,
-                    "providerComments": @provider_comments,
-                    "providerDeployments": @provider_deployments,
-                    "providerStatuses": @provider_statuses,
                     "providerBranches": @provider_branches,
                     "providerPaths": @provider_paths,
                     "buildSpecification": @build_specification,

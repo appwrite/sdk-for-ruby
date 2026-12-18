@@ -42,7 +42,7 @@ module Appwrite
         #
         # @param [String] database_id Database ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can&#039;t start with a special char. Max length is 36 chars.
         # @param [String] name Database display name. Max length: 128 chars.
-        # @param [String] version Database engine version. Omit to use the recommended default version for the selected engine, which may be lower than the latest supported version.
+        # @param [String] version Database engine version. Defaults to latest for selected engine.
         # @param [String] specification Specification identifier. Drives the allocated CPU, memory, storage, storage class, and connection ceiling.
         # @param [Integer] replicas Number of high availability replicas (0-5). High availability is enabled when greater than 0.
         # @param [String] sync_mode Replication sync mode preference. Allowed values: async, sync, quorum.
@@ -1225,6 +1225,10 @@ module Appwrite
         # @param [Integer] max_connections Client-connection ceiling the pooler accepts. Supported on MySQL and MariaDB only; the PostgreSQL pooler has no client cap, so set networkMaxConnections on the database instead.
         # @param [Integer] default_pool_size Default pool size per user.
         # @param [] read_write_splitting Route SELECTs to HA replicas, writes and locked reads to the primary. Off by default, and only takes effect while HA is enabled. Replication is asynchronous, so a read issued immediately after a write may not observe it.
+        # @param [String] pooler_cpu_request Pooler sidecar CPU request override (Kubernetes quantity, e.g. &quot;250m&quot; or &quot;1&quot;). Leave null for the proportional default (5% of DB CPU, floor 100m).
+        # @param [String] pooler_cpu_limit Pooler sidecar CPU limit override (Kubernetes quantity, e.g. &quot;500m&quot; or &quot;1&quot;). Leave null for the proportional default (10% of DB CPU, floor 200m). Changing this field rolls the database pod.
+        # @param [String] pooler_memory_request Pooler sidecar memory request override (Kubernetes quantity, e.g. &quot;128Mi&quot; or &quot;1Gi&quot;). Leave null for the proportional default (7.5% of DB memory, floor 64Mi).
+        # @param [String] pooler_memory_limit Pooler sidecar memory limit override (Kubernetes quantity, e.g. &quot;256Mi&quot; or &quot;1Gi&quot;). Leave null for the proportional default (15% of DB memory, floor 128Mi). Changing this field rolls the database pod.
         #
         # @return [DedicatedDatabasePooler]
         def update_pooler(
@@ -1232,7 +1236,11 @@ module Appwrite
             mode: nil,
             max_connections: nil,
             default_pool_size: nil,
-            read_write_splitting: nil
+            read_write_splitting: nil,
+            pooler_cpu_request: nil,
+            pooler_cpu_limit: nil,
+            pooler_memory_request: nil,
+            pooler_memory_limit: nil
         )
             if database_id.nil? || database_id == ''
                 raise Appwrite::Exception.new('Missing required parameter: "databaseId"')
@@ -1246,6 +1254,10 @@ module Appwrite
                 maxConnections: max_connections,
                 defaultPoolSize: default_pool_size,
                 readWriteSplitting: read_write_splitting,
+                poolerCpuRequest: pooler_cpu_request,
+                poolerCpuLimit: pooler_cpu_limit,
+                poolerMemoryRequest: pooler_memory_request,
+                poolerMemoryLimit: pooler_memory_limit,
             }
 
             api_headers = {

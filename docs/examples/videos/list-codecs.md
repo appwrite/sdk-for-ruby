@@ -10,8 +10,5 @@ client = Client.new
 
 videos = Videos.new(client)
 
-result = videos.list_codecs(
-    queries: [], # optional
-    total: false # optional
-)
+result = videos.list_codecs()
 ```

@@ -27,8 +27,6 @@ module Appwrite
             attr_reader :accessed_at
             attr_reader :impersonator
             attr_reader :impersonator_user_id
-            attr_reader :payment_method
-            attr_reader :payment_methods
 
             def initialize(
                 id:,
@@ -54,9 +52,7 @@ module Appwrite
                 targets:,
                 accessed_at:,
                 impersonator: false,
-                impersonator_user_id: nil,
-                payment_method: nil,
-                payment_methods: nil
+                impersonator_user_id: nil
             )
                 @id = id
                 @created_at = created_at
@@ -82,8 +78,6 @@ module Appwrite
                 @accessed_at = accessed_at
                 @impersonator = impersonator
                 @impersonator_user_id = impersonator_user_id
-                @payment_method = payment_method
-                @payment_methods = payment_methods
             end
 
             def self.from(map:)
@@ -112,9 +106,7 @@ module Appwrite
                     targets: map["targets"].map { |it| Target.from(map: it) },
                     accessed_at: map["accessedAt"],
                     impersonator: map["impersonator"],
-                    impersonator_user_id: map["impersonatorUserId"],
-                    payment_method: map["paymentMethod"],
-                    payment_methods: map["paymentMethods"]&.map { |it| PaymentMethod.from(map: it) }
+                    impersonator_user_id: map["impersonatorUserId"]
                 )
             end
 
@@ -143,9 +135,7 @@ module Appwrite
                     "targets": @targets.map { |it| it.to_map },
                     "accessedAt": @accessed_at,
                     "impersonator": @impersonator,
-                    "impersonatorUserId": @impersonator_user_id,
-                    "paymentMethod": @payment_method,
-                    "paymentMethods": @payment_methods&.map { |it| it.to_map }
+                    "impersonatorUserId": @impersonator_user_id
                 }
             end
         end

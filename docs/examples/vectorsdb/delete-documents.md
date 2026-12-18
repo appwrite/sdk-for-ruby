@@ -13,9 +13,7 @@ vectors_db = VectorsDB.new(client)
 result = vectors_db.delete_documents(
     database_id: '<DATABASE_ID>',
     collection_id: '<COLLECTION_ID>',
-    queries: [
-        Query.equal('$id', '<DOCUMENT_ID>')
-    ], # optional
+    queries: ["{\"method\":\"equal\", \"attribute\":\"$id\", \"values\":[\"<DOCUMENT_ID>\"]}"], # optional
     transaction_id: '<TRANSACTION_ID>' # optional
 )
 ```

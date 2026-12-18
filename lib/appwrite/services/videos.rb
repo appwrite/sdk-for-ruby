@@ -117,20 +117,12 @@ module Appwrite
         # includes the output formats it may be packaged into.
         #
         #
-        # @param [Array] queries Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, outputs
-        # @param [] total When set to false, the total count returned will be 0 and will not be calculated.
         #
         # @return [VideoCodecList]
-        def list_codecs(
-            queries: nil,
-            total: nil
-        )
+        def list_codecs()
             api_path = '/videos/codecs'
 
-            api_params = {
-                queries: queries,
-                total: total,
-            }
+            api_params = {}
 
             api_headers = {
                 "X-Appwrite-Project": @client.get_config('project'),

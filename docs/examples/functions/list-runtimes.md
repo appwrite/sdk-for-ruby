@@ -11,7 +11,6 @@ client = Client.new
 functions = Functions.new(client)
 
 result = functions.list_runtimes(
-    total: false, # optional
-    queries: [] # optional
+    total: false # optional
 )
 ```

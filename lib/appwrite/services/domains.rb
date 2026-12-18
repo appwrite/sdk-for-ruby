@@ -45,16 +45,6 @@ module Appwrite
         # DNS provider is properly configured. After creating the domain, you can use
         # the verification endpoint to check if the domain is ready to be used.
         #
-        # If another organization already holds the domain, prove that you control
-        # its DNS by adding the TXT record at `_appwrite.&lt;domain&gt;` the
-        # `domain_claim_required` error names, then create the domain again: it moves
-        # to your organization, and the other organization&#039;s domain and its DNS
-        # records are deleted. Its value names your organization and the generation
-        # of it the claim is for, so a record left behind by a deleted organization
-        # claims nothing; remove the record once the domain has moved. A domain
-        # registered through Appwrite by another organization cannot be claimed this
-        # way.
-        #
         # @param [String] team_id Team unique ID.
         # @param [String] domain Domain name (e.g. &quot;example.com&quot;).
         #
@@ -709,80 +699,6 @@ module Appwrite
             )
         end
 
-        # Get whether the registrant&#039;s contact details are hidden in the public WHOIS
-        # record of a domain registered with Appwrite.
-        #
-        # @param [String] domain_id Domain unique ID.
-        #
-        # @return [DomainPrivacy]
-        def get_privacy(
-            domain_id:
-        )
-            if domain_id.nil? || domain_id == ''
-                raise Appwrite::Exception.new('Missing required parameter: "domainId"')
-            end
-
-            api_path = '/domains/{domainId}/privacy'
-                .gsub('{domainId}', @client.encode_path(domain_id))
-
-            api_params = {}
-
-            api_headers = {
-                "X-Appwrite-Project": @client.get_config('project'),
-                "accept": 'application/json',
-            }
-
-            @client.call(
-                method: 'GET',
-                path: api_path,
-                headers: api_headers,
-                params: api_params,
-                response_type: Models::DomainPrivacy
-            )
-        end
-
-        # Hide or show the registrant&#039;s contact details in the public WHOIS record of
-        # a domain registered with Appwrite. New domains have privacy enabled
-        # wherever their extension supports it.
-        #
-        # @param [String] domain_id Domain unique ID.
-        # @param [] enabled Whether to hide the registrant&#039;s contact details in WHOIS.
-        #
-        # @return [DomainPrivacy]
-        def update_privacy(
-            domain_id:,
-            enabled:
-        )
-            if domain_id.nil? || domain_id == ''
-                raise Appwrite::Exception.new('Missing required parameter: "domainId"')
-            end
-
-            if enabled.nil?
-                raise Appwrite::Exception.new('Missing required parameter: "enabled"')
-            end
-
-            api_path = '/domains/{domainId}/privacy'
-                .gsub('{domainId}', @client.encode_path(domain_id))
-
-            api_params = {
-                enabled: enabled,
-            }
-
-            api_headers = {
-                "X-Appwrite-Project": @client.get_config('project'),
-                "content-type": 'application/json',
-                "accept": 'application/json',
-            }
-
-            @client.call(
-                method: 'PATCH',
-                path: api_path,
-                headers: api_headers,
-                params: api_params,
-                response_type: Models::DomainPrivacy
-            )
-        end
-
         # List DNS records for a given domain. You can use this endpoint to list all
         # the DNS records
         # associated with your domain.
@@ -838,7 +754,7 @@ module Appwrite
             domain_id:,
             name:,
             value:,
-            ttl: nil,
+            ttl:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -851,6 +767,10 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
             end
 
             api_path = '/domains/{domainId}/records/a'
@@ -897,7 +817,7 @@ module Appwrite
             record_id:,
             name:,
             value:,
-            ttl: nil,
+            ttl:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -914,6 +834,10 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
             end
 
             api_path = '/domains/{domainId}/records/a/{recordId}'
@@ -958,7 +882,7 @@ module Appwrite
             domain_id:,
             name:,
             value:,
-            ttl: nil,
+            ttl:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -971,6 +895,10 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
             end
 
             api_path = '/domains/{domainId}/records/aaaa'
@@ -1017,7 +945,7 @@ module Appwrite
             record_id:,
             name:,
             value:,
-            ttl: nil,
+            ttl:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -1034,6 +962,10 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
             end
 
             api_path = '/domains/{domainId}/records/aaaa/{recordId}'
@@ -1079,7 +1011,7 @@ module Appwrite
             domain_id:,
             name:,
             value:,
-            ttl: nil,
+            ttl:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -1092,6 +1024,10 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
             end
 
             api_path = '/domains/{domainId}/records/alias'
@@ -1141,7 +1077,7 @@ module Appwrite
             record_id:,
             name:,
             value:,
-            ttl: nil,
+            ttl:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -1158,6 +1094,10 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
             end
 
             api_path = '/domains/{domainId}/records/alias/{recordId}'
@@ -1202,7 +1142,7 @@ module Appwrite
             domain_id:,
             name:,
             value:,
-            ttl: nil,
+            ttl:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -1215,6 +1155,10 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
             end
 
             api_path = '/domains/{domainId}/records/caa'
@@ -1261,7 +1205,7 @@ module Appwrite
             record_id:,
             name:,
             value:,
-            ttl: nil,
+            ttl:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -1278,6 +1222,10 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
             end
 
             api_path = '/domains/{domainId}/records/caa/{recordId}'
@@ -1325,7 +1273,7 @@ module Appwrite
             domain_id:,
             name:,
             value:,
-            ttl: nil,
+            ttl:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -1338,6 +1286,10 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
             end
 
             api_path = '/domains/{domainId}/records/cname'
@@ -1380,7 +1332,7 @@ module Appwrite
             record_id:,
             name:,
             value:,
-            ttl: nil,
+            ttl:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -1397,6 +1349,10 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
             end
 
             api_path = '/domains/{domainId}/records/cname/{recordId}'
@@ -1440,7 +1396,7 @@ module Appwrite
             domain_id:,
             name:,
             value:,
-            ttl: nil,
+            ttl:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -1453,6 +1409,10 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
             end
 
             api_path = '/domains/{domainId}/records/https'
@@ -1499,7 +1459,7 @@ module Appwrite
             record_id:,
             name:,
             value:,
-            ttl: nil,
+            ttl:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -1516,6 +1476,10 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
             end
 
             api_path = '/domains/{domainId}/records/https/{recordId}'
@@ -1564,8 +1528,8 @@ module Appwrite
             domain_id:,
             name:,
             value:,
-            ttl: nil,
-            priority: nil,
+            ttl:,
+            priority:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -1578,6 +1542,14 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
+            end
+
+            if priority.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "priority"')
             end
 
             api_path = '/domains/{domainId}/records/mx'
@@ -1622,8 +1594,8 @@ module Appwrite
             record_id:,
             name:,
             value:,
-            ttl: nil,
-            priority: nil,
+            ttl:,
+            priority:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -1640,6 +1612,14 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
+            end
+
+            if priority.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "priority"')
             end
 
             api_path = '/domains/{domainId}/records/mx/{recordId}'
@@ -1685,7 +1665,7 @@ module Appwrite
             domain_id:,
             name:,
             value:,
-            ttl: nil,
+            ttl:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -1698,6 +1678,10 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
             end
 
             api_path = '/domains/{domainId}/records/ns'
@@ -1746,7 +1730,7 @@ module Appwrite
             record_id:,
             name:,
             value:,
-            ttl: nil,
+            ttl:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -1763,6 +1747,10 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
             end
 
             api_path = '/domains/{domainId}/records/ns/{recordId}'
@@ -1811,10 +1799,10 @@ module Appwrite
             domain_id:,
             name:,
             value:,
-            ttl: nil,
-            priority: nil,
-            weight: nil,
-            port: nil,
+            ttl:,
+            priority:,
+            weight:,
+            port:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -1827,6 +1815,22 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
+            end
+
+            if priority.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "priority"')
+            end
+
+            if weight.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "weight"')
+            end
+
+            if port.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "port"')
             end
 
             api_path = '/domains/{domainId}/records/srv'
@@ -1857,9 +1861,20 @@ module Appwrite
             )
         end
 
-        # Update an existing SRV record for the given domain. Provide the service
-        # name and target hostname. If omitted, TTL defaults to 3600 seconds.
-        # Priority, weight and port each default to 0.
+        # Update an existing SRV record for the given domain.
+        #
+        # Required parameters:
+        # - domainId: Domain unique ID
+        # - recordId: DNS record unique ID
+        # - name: Record name (service name)
+        # - value: Target hostname for this SRV record
+        # - ttl: Time to live, in seconds
+        # - priority: Record priority
+        # - weight: Record weight
+        # - port: Port number for the service
+        #
+        # Optional parameters:
+        # - comment: A comment for this record
         #
         # @param [String] domain_id Domain unique ID.
         # @param [String] record_id DNS record unique ID.
@@ -1877,10 +1892,10 @@ module Appwrite
             record_id:,
             name:,
             value:,
-            ttl: nil,
-            priority: nil,
-            weight: nil,
-            port: nil,
+            ttl:,
+            priority:,
+            weight:,
+            port:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -1897,6 +1912,22 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
+            end
+
+            if priority.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "priority"')
+            end
+
+            if weight.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "weight"')
+            end
+
+            if port.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "port"')
             end
 
             api_path = '/domains/{domainId}/records/srv/{recordId}'
@@ -1934,16 +1965,16 @@ module Appwrite
         #
         # @param [String] domain_id Domain unique ID.
         # @param [String] name Record name relative to the domain, such as `www`, or `@` for the domain itself. A full name ending in the domain is also accepted and stored relative to it.
-        # @param [String] value TXT record value.
         # @param [Integer] ttl Time to live, in seconds. Must be between 1 and 2147483647.
+        # @param [String] value TXT record value.
         # @param [String] comment A comment for this record.
         #
         # @return [DnsRecord]
         def create_record_txt(
             domain_id:,
             name:,
+            ttl:,
             value: nil,
-            ttl: nil,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -1952,6 +1983,10 @@ module Appwrite
 
             if name.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "name"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
             end
 
             api_path = '/domains/{domainId}/records/txt'
@@ -1999,7 +2034,7 @@ module Appwrite
             record_id:,
             name:,
             value:,
-            ttl: nil,
+            ttl:,
             comment: nil
         )
             if domain_id.nil? || domain_id == ''
@@ -2016,6 +2051,10 @@ module Appwrite
 
             if value.nil?
                 raise Appwrite::Exception.new('Missing required parameter: "value"')
+            end
+
+            if ttl.nil?
+                raise Appwrite::Exception.new('Missing required parameter: "ttl"')
             end
 
             api_path = '/domains/{domainId}/records/txt/{recordId}'
@@ -2122,41 +2161,6 @@ module Appwrite
 
             @client.call(
                 method: 'DELETE',
-                path: api_path,
-                headers: api_headers,
-                params: api_params,
-            )
-        end
-
-        # Send the registrant verification email of a domain again. The registrant
-        # has to open the link in it
-        # by the domain&#039;s `registrantVerificationDeadline`, or the domain can be
-        # suspended. An email can be
-        # sent once every 15 minutes.
-        #
-        # @param [String] domain_id Domain unique ID.
-        #
-        # @return []
-        def create_registrant_verification(
-            domain_id:
-        )
-            if domain_id.nil? || domain_id == ''
-                raise Appwrite::Exception.new('Missing required parameter: "domainId"')
-            end
-
-            api_path = '/domains/{domainId}/registrant/verification'
-                .gsub('{domainId}', @client.encode_path(domain_id))
-
-            api_params = {}
-
-            api_headers = {
-                "X-Appwrite-Project": @client.get_config('project'),
-                "content-type": 'application/json',
-                "accept": 'application/json',
-            }
-
-            @client.call(
-                method: 'POST',
                 path: api_path,
                 headers: api_headers,
                 params: api_params,

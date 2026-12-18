@@ -28,7 +28,6 @@ module Appwrite
             attr_reader :user_id
             attr_reader :installation_scopes
             attr_reader :installation_redirect_url
-            attr_reader :installs
             attr_reader :secrets
 
             def initialize(
@@ -57,7 +56,6 @@ module Appwrite
                 user_id:,
                 installation_scopes:,
                 installation_redirect_url:,
-                installs:,
                 secrets:
             )
                 @id = id
@@ -85,12 +83,11 @@ module Appwrite
                 @user_id = user_id
                 @installation_scopes = installation_scopes
                 @installation_redirect_url = installation_redirect_url
-                @installs = installs
                 @secrets = secrets
             end
 
             def self.from(map:)
-                map = { "$id" => "", "$createdAt" => "", "$updatedAt" => "", "name" => "", "description" => "", "clientUri" => "", "logoUri" => "", "privacyPolicyUrl" => "", "termsUrl" => "", "contacts" => [], "tagline" => "", "tags" => [], "labels" => [], "images" => [], "supportUrl" => "", "dataDeletionUrl" => "", "redirectUris" => [], "postLogoutRedirectUris" => [], "enabled" => true, "type" => "confidential", "deviceFlow" => false, "teamId" => "", "userId" => "", "installationScopes" => [], "installationRedirectUrl" => "", "installs" => 0, "secrets" => [] }.merge(map)
+                map = { "$id" => "", "$createdAt" => "", "$updatedAt" => "", "name" => "", "description" => "", "clientUri" => "", "logoUri" => "", "privacyPolicyUrl" => "", "termsUrl" => "", "contacts" => [], "tagline" => "", "tags" => [], "labels" => [], "images" => [], "supportUrl" => "", "dataDeletionUrl" => "", "redirectUris" => [], "postLogoutRedirectUris" => [], "enabled" => true, "type" => "confidential", "deviceFlow" => false, "teamId" => "", "userId" => "", "installationScopes" => [], "installationRedirectUrl" => "", "secrets" => [] }.merge(map)
                 App.new(
                     id: map["$id"],
                     created_at: map["$createdAt"],
@@ -117,7 +114,6 @@ module Appwrite
                     user_id: map["userId"],
                     installation_scopes: map["installationScopes"],
                     installation_redirect_url: map["installationRedirectUrl"],
-                    installs: map["installs"],
                     secrets: map["secrets"].map { |it| AppSecret.from(map: it) }
                 )
             end
@@ -149,7 +145,6 @@ module Appwrite
                     "userId": @user_id,
                     "installationScopes": @installation_scopes,
                     "installationRedirectUrl": @installation_redirect_url,
-                    "installs": @installs,
                     "secrets": @secrets.map { |it| it.to_map }
                 }
             end
